@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Care Recruitment — Akademisch ausgebildete Pflegekräfte aus Thailand für Österreich</title>
+<meta name="description" content="Happy Care Recruitment besetzt offene Pflegestellen in österreichischen Gesundheitseinrichtungen mit akademisch ausgebildeten, deutschsprachigen Pflegekräften aus Thailand. End-to-End betreut – von der Anfrage bis zur Integration.">
+<meta property="og:title" content="Happy Care Recruitment — Pflegekräfte aus Thailand für Österreich">
+<meta property="og:description" content="Akademisch ausgebildete, deutschsprachige Pflegekräfte – geprüft, begleitet und einsatzbereit.">
+<meta property="og:image" content="assets/hero-poster.jpg">
+<meta name="theme-color" content="#06513F">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- Google Fonts werden erst nach Einwilligung geladen — siehe Datenschutzerklärung & cookie banner -->
+<style>
+  :root{
+    --forest:#06513F;
+    --deep:#0C5C4B;
+    --emerald:#0F7B68;
+    --mint:#41A99A;
+    --soft-teal:#6BC1B3;
+    --white:#F8F8F5;
+    --light-gray:#E9ECE7;
+    --lime:#C9E54E;
+    --fresh-lime:#D7EC5A;
+    --charcoal:#213A34;
+    --divider:#D7DDD8;
+    --shadow:rgba(6,81,63,0.12);
+    --grad-green:linear-gradient(135deg,#06513F 0%,#0F7B68 100%);
+    --grad-dark:linear-gradient(180deg,#044636 0%,#0C5C4B 100%);
+    --maxw:1180px;
+    --pad:28px;
+    --logo-green:#5BAE78;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;width:100%}
+  body{
+    font-family:'Poppins',sans-serif;color:var(--charcoal);background:var(--white);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;width:100%;position:relative;
+  }
+  /* Defensive: nothing inside any content section should push past viewport width */
+  section,footer{max-width:100%;overflow-x:clip}
+  h1,h2,h3,.eyebrow,.btn,.logo,.stat-num,.nav-cta{font-family:'Montserrat',sans-serif}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  .eyebrow{
+    font-weight:700;font-size:clamp(12px,1.4vw,13px);letter-spacing:.18em;text-transform:uppercase;
+    color:var(--emerald);margin-bottom:18px;display:inline-flex;align-items:center;gap:9px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--lime);display:inline-block;border-radius:2px}
+  .eyebrow.on-dark{color:var(--lime)}
+  .eyebrow.center{justify-content:center}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:11px;
+    font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;
+    padding:17px 32px;border-radius:50px;cursor:pointer;border:none;min-height:54px;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+    box-shadow:0 10px 26px rgba(6,81,63,.22);
+  }
+  .btn svg{width:18px;height:18px;flex-shrink:0}
+  .btn-primary{background:var(--forest);color:var(--lime)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(6,81,63,.32);background:#054634}
+  .btn-lime{background:var(--lime);color:var(--forest)}
+  .btn-lime:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(201,229,78,.45);background:var(--fresh-lime)}
+  .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:2px solid rgba(255,255,255,.4);box-shadow:none}
+  .btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(248,248,245,.86);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--divider);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;color:var(--forest);letter-spacing:.02em;flex-shrink:0}
+  .logo .mark{
+    width:42px;height:42px;border-radius:13px;background:var(--grad-green);
+    display:grid;place-items:center;color:var(--lime);font-size:16px;font-weight:900;
+    box-shadow:0 6px 16px var(--shadow);flex-shrink:0;
+  }
+  .logo small{display:block;font-family:'Poppins',sans-serif;font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--mint);text-transform:uppercase}
+  .logo img{height:60px;width:auto;max-width:260px;object-fit:contain;display:block}
+  /* Vector brand logo (header) */
+  .brand-logo{display:flex;align-items:center;gap:13px;color:var(--logo-green);text-decoration:none;flex-shrink:0}
+  .brand-logo .bl-words{display:flex;flex-direction:column;line-height:1}
+  .brand-logo .bl-name{font-family:'Montserrat',sans-serif;font-weight:800;font-size:21px;letter-spacing:.004em;color:currentColor;text-transform:uppercase;white-space:nowrap}
+  .brand-logo .bl-name + .bl-name{margin-top:2px}
+  .brand-logo .bl-tag{font-family:'Poppins',sans-serif;font-weight:500;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px;color:currentColor;white-space:nowrap}
+  .brand-logo .bl-icon{height:48px;width:auto;color:currentColor;flex-shrink:0}
+  .brand-logo.on-dark{color:#fff}
+  .brand-logo.on-dark .bl-tag{color:var(--soft-teal)}
+  footer .brand-logo{margin-bottom:18px;display:inline-flex}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a:not(.nav-cta){font-weight:500;font-size:15px;color:var(--charcoal);transition:color .15s}
+  .nav-links a:not(.nav-cta):hover{color:var(--emerald)}
+  .nav-cta{
+    font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+    background:var(--forest);color:var(--lime);padding:13px 22px;border-radius:50px;
+    transition:transform .18s,background .18s;white-space:nowrap;
+  }
+  .nav-cta:hover{transform:translateY(-2px);background:#054634}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;color:#fff;isolation:isolate;
+    background:#06513F url('assets/hero-poster.jpg') center/cover no-repeat;}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .hero-scrim{position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(180deg,transparent 55%,rgba(4,54,42,.65) 100%),
+      linear-gradient(100deg,rgba(4,54,42,.95) 0%,rgba(6,81,63,.88) 38%,rgba(6,81,63,.6) 68%,rgba(15,123,104,.4) 100%);}
+  .hero-dots{position:absolute;inset:0;z-index:-1;opacity:.4;
+    background-image:radial-gradient(rgba(255,255,255,.08) 1.4px,transparent 1.4px);background-size:22px 22px;}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center;padding:88px var(--pad) 96px}
+  .hero h1{font-weight:900;font-size:clamp(33px,4.7vw,58px);line-height:1.04;letter-spacing:-.01em;text-transform:uppercase}
+  .hero h1 .hl{color:var(--lime)}
+  .hero p.lede{font-size:clamp(16px,1.9vw,19px);color:rgba(255,255,255,.88);margin:24px 0 34px;max-width:540px;font-weight:400}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .hero-trust{display:flex;gap:24px;margin-top:38px;flex-wrap:wrap}
+  .hero-trust div{display:flex;align-items:center;gap:9px;font-size:14px;color:rgba(255,255,255,.85);font-weight:500}
+  .hero-trust svg{width:18px;height:18px;color:var(--lime);flex-shrink:0}
+  .hero-card{
+    background:rgba(6,40,32,.42);border:1px solid rgba(255,255,255,.18);
+    border-radius:26px;padding:34px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 30px 70px rgba(0,0,0,.34);
+  }
+  .hero-card .big{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(54px,7vw,74px);line-height:1;color:var(--lime)}
+  .hero-card .big span{font-size:.46em;vertical-align:top}
+  .hero-card .big-label{font-weight:600;font-size:16px;color:#fff;margin-top:6px}
+  .hero-card hr{border:none;border-top:1px solid rgba(255,255,255,.18);margin:24px 0}
+  .hero-card ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .hero-card li{display:flex;gap:13px;align-items:flex-start;font-size:15px;color:rgba(255,255,255,.92)}
+  .hero-card li .dot{width:26px;height:26px;border-radius:50%;background:rgba(201,229,78,.18);display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+  .hero-card li .dot svg{width:15px;height:15px;color:var(--lime)}
+
+  /* Credibility strip */
+  .strip{background:var(--forest);color:rgba(255,255,255,.72);padding:18px 0;border-top:1px solid rgba(255,255,255,.08)}
+  .strip .wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:500;letter-spacing:.01em;text-align:center}
+  .strip b{color:var(--lime);font-weight:700}
+  .strip .sep{width:5px;height:5px;border-radius:50%;background:var(--mint);opacity:.6}
+
+  /* Section base */
+  section{padding:clamp(56px,8vw,92px) 0}
+  .sec-head{max-width:760px;margin:0 auto clamp(38px,5vw,56px);text-align:center}
+  h2{font-weight:800;font-size:clamp(26px,3.6vw,42px);line-height:1.1;color:var(--forest);text-transform:uppercase;letter-spacing:-.01em}
+  .sec-head p{font-size:clamp(16px,1.9vw,18px);color:#4a5d56;margin-top:18px;font-weight:400}
+
+  /* Problem band */
+  .problem{background:var(--light-gray)}
+  .problem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .stat-card{background:#fff;border-radius:20px;padding:30px 26px;box-shadow:0 14px 30px var(--shadow);border:1px solid var(--divider)}
+  .stat-card .stat-num{font-weight:900;font-size:clamp(34px,4.4vw,42px);color:var(--emerald);line-height:1}
+  .stat-card .stat-num span:not([data-count]){font-size:.57em}
+  .stat-card .stat-label{font-weight:600;font-size:15px;color:var(--charcoal);margin-top:10px}
+  .stat-card .stat-sub{font-size:13.5px;color:#6a7a73;margin-top:6px}
+
+  /* Benefits */
+  .ben-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .ben{background:#fff;border:1px solid var(--divider);border-radius:22px;padding:34px 30px;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .ben:hover{transform:translateY(-5px);box-shadow:0 22px 44px var(--shadow);border-color:var(--soft-teal)}
+  .ben .ico{width:56px;height:56px;border-radius:16px;background:rgba(201,229,78,.18);display:grid;place-items:center;margin-bottom:20px}
+  .ben .ico svg{width:28px;height:28px;color:var(--emerald)}
+  .ben h3{font-weight:700;font-size:19px;color:var(--forest);margin-bottom:10px;letter-spacing:.01em}
+  .ben p{font-size:15px;color:#54675f}
+
+  /* Split feature (Bangkok school) */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,60px);align-items:center}
+  .school{background:var(--light-gray)}
+  .split-media{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 28px 60px var(--shadow);aspect-ratio:4/3}
+  .split-media img{width:100%;height:100%;object-fit:cover}
+  .split-media .badge{position:absolute;left:20px;bottom:20px;background:var(--forest);color:#fff;border-radius:14px;padding:12px 18px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;box-shadow:0 12px 26px rgba(0,0,0,.28)}
+  .split-media .badge svg{width:20px;height:20px;color:var(--lime)}
+  /* Collage variant (Bangkok class) */
+  .split-media.collage{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr;gap:12px;
+    aspect-ratio:4/3;border-radius:0;overflow:visible;box-shadow:none;background:none}
+  .split-media.collage .c{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 20px 44px var(--shadow)}
+  .split-media.collage .c img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .split-media.collage .c:hover img{transform:scale(1.05)}
+  .split-media.collage .c-main{grid-row:1 / span 2}
+  .split-media.collage .badge{left:16px;bottom:16px}
+  .check-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:24px}
+  .check-list li{display:flex;gap:13px;align-items:flex-start;font-size:15.5px;color:#3d524b}
+  .check-list .ck{width:26px;height:26px;border-radius:50%;background:rgba(201,229,78,.25);display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+  .check-list .ck svg{width:15px;height:15px;color:var(--emerald)}
+
+  /* Process */
+  .process{background:var(--grad-dark);color:#fff;position:relative;overflow:hidden}
+  .process::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.06) 1.3px,transparent 1.3px);background-size:24px 24px;opacity:.5}
+  .process .wrap{position:relative}
+  .process .sec-head h2{color:#fff}
+  .process .sec-head p{color:rgba(255,255,255,.78)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:28px 22px}
+  .step .num{width:46px;height:46px;border-radius:14px;background:var(--lime);color:var(--forest);
+    font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;display:grid;place-items:center;margin-bottom:18px}
+  .step h3{font-weight:700;font-size:16px;color:#fff;margin-bottom:9px;text-transform:uppercase;letter-spacing:.02em}
+  .step p{font-size:13.5px;color:rgba(255,255,255,.78)}
+  .process-foot{text-align:center;margin-top:46px;font-size:clamp(15px,2vw,17px);color:rgba(255,255,255,.9)}
+  .process-foot b{color:var(--lime)}
+
+  /* Positions */
+  .pos-flow{display:flex;align-items:stretch;justify-content:center;gap:0;flex-wrap:wrap}
+  .pos{flex:1;min-width:210px;background:#fff;border:1px solid var(--divider);border-radius:20px;padding:30px 26px;box-shadow:0 12px 28px var(--shadow);text-align:center}
+  .pos .tag{font-family:'Montserrat',sans-serif;font-weight:900;font-size:30px;color:var(--emerald)}
+  .pos .full{font-weight:600;font-size:14px;color:var(--charcoal);margin:8px 0 10px}
+  .pos p{font-size:13.5px;color:#6a7a73}
+  .pos-arrow{display:flex;align-items:center;justify-content:center;color:var(--mint);padding:0 6px}
+  .pos-arrow svg{width:34px;height:34px}
+
+  /* Gallery / Einblicke */
+  .gallery{background:var(--light-gray)}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .gal{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 16px 34px var(--shadow);aspect-ratio:3/4;background:#0c5c4b}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .gal:hover img{transform:scale(1.06)}
+  .gal .cap{position:absolute;inset:auto 0 0 0;padding:46px 18px 18px;color:#fff;font-weight:600;font-size:15px;
+    background:linear-gradient(180deg,transparent,rgba(4,54,42,.85))}
+  .gal .cap small{display:block;font-weight:500;font-size:12.5px;color:var(--lime);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+
+  /* Why us */
+  .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(34px,5vw,54px);align-items:center}
+  .why-visual{background:var(--grad-green);border-radius:28px;padding:clamp(30px,4vw,44px);color:#fff;box-shadow:0 30px 60px var(--shadow);position:relative;overflow:hidden}
+  .why-visual::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(201,229,78,.18),transparent 65%);bottom:-120px;left:-90px}
+  .why-visual .quote-mark{font-family:'Montserrat',sans-serif;font-weight:900;font-size:90px;line-height:.6;color:var(--lime);opacity:.55}
+  .why-visual blockquote{font-size:clamp(18px,2.4vw,21px);font-weight:500;line-height:1.5;margin:14px 0 26px;position:relative}
+  .why-visual .author{display:flex;align-items:center;gap:14px;position:relative}
+  .why-visual .author .av{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;overflow:hidden;font-family:'Montserrat',sans-serif;font-weight:800;color:var(--lime);font-size:18px;flex-shrink:0;border:2px solid rgba(255,255,255,.25)}
+  .why-visual .author .av img{width:100%;height:100%;object-fit:cover}
+  .why-visual .author b{display:block;font-weight:700;font-size:16px}
+  .why-visual .author span{font-size:13.5px;color:rgba(255,255,255,.8)}
+  .why-list{list-style:none;display:flex;flex-direction:column;gap:22px}
+  .why-list li{display:flex;gap:18px}
+  .why-list .ico{width:48px;height:48px;border-radius:14px;background:#fff;border:1px solid var(--divider);display:grid;place-items:center;flex-shrink:0;box-shadow:0 8px 18px var(--shadow)}
+  .why-list .ico svg{width:24px;height:24px;color:var(--emerald)}
+  .why-list h3{font-weight:700;font-size:17px;color:var(--forest);margin-bottom:4px}
+  .why-list p{font-size:14.5px;color:#54675f}
+
+  /* Trust pills */
+  .trust-pills{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .tpill{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--divider);border-radius:50px;padding:14px 24px;box-shadow:0 8px 20px var(--shadow)}
+  .tpill svg{width:22px;height:22px;color:var(--emerald);flex-shrink:0}
+  .tpill b{font-weight:700;color:var(--forest);font-size:15px}
+  .tpill span{font-size:13.5px;color:#6a7a73}
+
+  /* FAQ */
+  .faq{max-width:840px;margin:0 auto}
+  details{background:#fff;border:1px solid var(--divider);border-radius:16px;margin-bottom:14px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+  details[open]{box-shadow:0 16px 34px var(--shadow);border-color:var(--soft-teal)}
+  summary{list-style:none;cursor:pointer;padding:22px 26px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(15px,2vw,17px);color:var(--forest);display:flex;align-items:center;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary .chev{width:30px;height:30px;border-radius:50%;background:rgba(201,229,78,.2);display:grid;place-items:center;flex-shrink:0;transition:transform .25s}
+  summary .chev svg{width:16px;height:16px;color:var(--emerald)}
+  details[open] summary .chev{transform:rotate(180deg)}
+  details .answer{padding:0 26px 24px;font-size:15.5px;color:#54675f}
+
+  /* CTA */
+  .cta{background:var(--grad-green);color:#fff;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 1.4px);background-size:22px 22px;opacity:.5}
+  .cta-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,56px);align-items:center}
+  .cta h2{color:#fff;font-size:clamp(28px,4vw,44px)}
+  .cta h2 .hl{color:var(--lime)}
+  .cta p{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.88);margin:20px 0 32px;max-width:520px}
+  .cta-media{border-radius:26px;overflow:hidden;box-shadow:0 30px 64px rgba(0,0,0,.34);aspect-ratio:4/3;border:1px solid rgba(255,255,255,.16)}
+  .cta-media img{width:100%;height:100%;object-fit:cover}
+  .cta .hero-trust{margin-top:26px}
+
+  /* Footer */
+  footer{background:#04382B;color:rgba(255,255,255,.74);padding:58px 0 32px;font-size:14.5px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.1)}
+  footer .logo{color:#fff;margin-bottom:16px}
+  footer .logo small{color:var(--soft-teal)}
+  .foot-logo{height:58px;width:auto;display:block;margin-bottom:18px}
+  footer p{max-width:340px;line-height:1.7}
+  .foot-col h4{font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--lime);margin-bottom:16px}
+  .foot-col a,.foot-col address{display:block;color:rgba(255,255,255,.74);margin-bottom:10px;font-style:normal;transition:color .15s}
+  .foot-col a:hover{color:var(--lime)}
+  .foot-bottom{padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:rgba(255,255,255,.5)}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:980px){
+    .hero-inner{grid-template-columns:1fr;gap:40px;padding:64px var(--pad) 72px}
+    .hero-card{max-width:460px}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .why-grid{grid-template-columns:1fr}
+    .cta-grid{grid-template-columns:1fr}
+    .cta-media{order:-1;max-width:520px}
+  }
+  @media(max-width:860px){
+    .nav-links a:not(.nav-cta){display:none}
+    .problem-grid{grid-template-columns:repeat(2,1fr)}
+    .split{grid-template-columns:1fr}
+    .split-media{order:-1}
+  }
+  @media(max-width:680px){
+    .ben-grid{grid-template-columns:1fr}
+    .pos-flow{flex-direction:column;align-items:stretch}
+    .pos-arrow{transform:rotate(90deg);padding:8px 0}
+    .foot-grid{grid-template-columns:1fr;gap:28px}
+    .hero-trust{gap:14px 20px}
+  }
+  @media(max-width:480px){
+    :root{--pad:20px}
+    .problem-grid{grid-template-columns:1fr;gap:14px}
+    .stat-card{padding:22px 22px}
+    .stat-card .stat-num{font-size:44px}
+    .stat-card .stat-num span:not([data-count]){font-size:.48em}
+    .stat-card .stat-label{font-size:14.5px;margin-top:8px}
+    .stat-card .stat-sub{font-size:13px;margin-top:4px}
+    .steps{grid-template-columns:1fr}
+    .gal-grid{grid-template-columns:1fr 1fr;gap:14px}
+    .btn{width:100%}
+    .hero-cta{flex-direction:column;align-items:stretch}
+    .nav{height:64px;gap:10px}
+    .logo{font-size:15px}
+    .logo small{display:none}
+    .logo .mark{width:38px;height:38px;border-radius:11px}
+    .logo img{height:46px;max-width:158px}
+    .brand-logo{gap:9px}
+    .brand-logo .bl-name{font-size:14px}
+    .brand-logo .bl-tag{font-size:6.5px;letter-spacing:.1em;margin-top:4px}
+    .brand-logo .bl-icon{height:33px}
+    .nav-cta{padding:11px 16px;font-size:12px}
+  }
+  /* ---------- GDPR: Cookie banner & legal modals ---------- */
+  .cookie-banner{
+    position:fixed;bottom:18px;left:18px;right:18px;
+    max-width:480px;margin-left:auto;
+    background:#fff;border:1px solid var(--divider);border-radius:18px;
+    box-shadow:0 24px 50px rgba(6,81,63,.22);
+    padding:22px 24px;font-size:14px;color:#3d524b;
+    z-index:200;
+    transform:translateY(140%);transition:transform .55s cubic-bezier(.16,.84,.44,1);
+  }
+  .cookie-banner.show{transform:translateY(0)}
+  .cookie-banner h4{font-family:'Montserrat',sans-serif;font-weight:700;font-size:14.5px;
+    color:var(--forest);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+  .cookie-banner p{margin-bottom:14px;line-height:1.55}
+  .cookie-banner a,.cookie-banner .link-btn{color:var(--emerald);text-decoration:underline}
+  .cookie-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn-ck{
+    font-family:'Montserrat',sans-serif;font-weight:700;font-size:12.5px;
+    letter-spacing:.04em;text-transform:uppercase;
+    padding:11px 18px;border-radius:36px;border:none;cursor:pointer;
+    transition:transform .15s ease,background .15s ease,box-shadow .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .btn-ck-accept{background:var(--forest);color:var(--lime);box-shadow:0 6px 16px rgba(6,81,63,.18)}
+  .btn-ck-accept:hover{transform:translateY(-2px);background:#054634}
+  .btn-ck-reject{background:#fff;color:var(--forest);border:1.5px solid var(--divider)}
+  .btn-ck-reject:hover{border-color:var(--soft-teal)}
+  .btn-ck-settings{background:transparent;color:var(--emerald);padding-left:6px;padding-right:6px}
+  .btn-ck-settings:hover{color:var(--forest)}
+
+  /* Modal */
+  .modal{
+    position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
+    background:rgba(4,40,30,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    opacity:0;pointer-events:none;transition:opacity .3s ease;padding:24px;
+  }
+  .modal.open{opacity:1;pointer-events:auto}
+  .modal-card{
+    background:#fff;border-radius:22px;max-width:760px;width:100%;max-height:86vh;
+    overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 30px 70px rgba(0,0,0,.4);
+    transform:translateY(28px) scale(.97);transition:transform .35s cubic-bezier(.16,.84,.44,1);
+  }
+  .modal.open .modal-card{transform:translateY(0) scale(1)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;
+    padding:20px 28px;border-bottom:1px solid var(--divider);flex-shrink:0}
+  .modal-head h3{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--forest);
+    font-size:17px;text-transform:uppercase;letter-spacing:.04em}
+  .modal-close{
+    width:36px;height:36px;border-radius:50%;background:var(--light-gray);
+    border:none;cursor:pointer;display:grid;place-items:center;
+    transition:background .2s ease,transform .2s ease;flex-shrink:0;
+  }
+  .modal-close:hover{background:var(--divider);transform:rotate(90deg)}
+  .modal-close svg{width:18px;height:18px;color:var(--charcoal)}
+  .modal-body{padding:24px 28px;overflow-y:auto;font-size:14.5px;line-height:1.7;color:#3d524b}
+  .modal-body h4{font-family:'Montserrat',sans-serif;font-weight:700;color:var(--forest);
+    font-size:14.5px;margin:22px 0 10px;text-transform:uppercase;letter-spacing:.04em}
+  .modal-body h4:first-child{margin-top:0}
+  .modal-body p,.modal-body ul{margin-bottom:12px}
+  .modal-body ul{padding-left:20px}
+  .modal-body li{margin-bottom:6px}
+  .modal-body strong{color:var(--forest)}
+  .modal-body a{color:var(--emerald);text-decoration:underline}
+  .modal-body address{font-style:normal;background:var(--light-gray);padding:14px 18px;
+    border-radius:12px;display:block;margin-bottom:14px;line-height:1.6}
+  .modal-body .placeholder{color:#a35353;font-style:italic;
+    background:rgba(176,74,74,.08);padding:1px 7px;border-radius:4px;font-size:.95em}
+  .link-btn{background:none;border:none;cursor:pointer;color:var(--emerald);
+    text-decoration:underline;padding:0;font:inherit}
+  .link-btn:hover{color:var(--forest)}
+
+  /* Cookie settings categories */
+  .ck-cat{background:var(--light-gray);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+  .ck-cat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .ck-cat-head h5{font-family:'Montserrat',sans-serif;font-weight:700;color:var(--forest);
+    font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+  .ck-cat p{font-size:13.5px;margin:0;color:#54675f;line-height:1.55}
+  .ck-toggle{position:relative;width:44px;height:24px;border-radius:13px;
+    background:#c8d0cc;cursor:pointer;border:none;transition:background .2s ease;flex-shrink:0;padding:0}
+  .ck-toggle::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;
+    border-radius:50%;background:#fff;transition:left .2s ease;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .ck-toggle.on{background:var(--emerald)}
+  .ck-toggle.on::after{left:23px}
+  .ck-toggle.locked{background:var(--mint);cursor:not-allowed;opacity:.65}
+  .ck-toggle.locked::after{left:23px}
+  .ck-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:18px;
+    border-top:1px solid var(--divider)}
+
+  /* Footer legal row */
+  .foot-bottom{align-items:center}
+  .foot-legal{display:flex;gap:18px;flex-wrap:wrap}
+  .foot-legal button{
+    background:none;border:none;color:rgba(255,255,255,.62);font-size:13px;cursor:pointer;
+    text-decoration:underline;text-decoration-color:rgba(255,255,255,.22);
+    transition:color .15s,text-decoration-color .15s;padding:0;
+    font-family:'Poppins',sans-serif;font-weight:500;
+  }
+  .foot-legal button:hover{color:var(--lime);text-decoration-color:var(--lime)}
+
+  @media(max-width:520px){
+    .cookie-banner{left:12px;right:12px;bottom:12px;padding:18px 20px;border-radius:16px}
+    .modal{padding:14px}
+    .modal-head{padding:16px 20px}
+    .modal-body{padding:18px 20px}
+  }
+
+  /* ---------- Why Thailand ---------- */
+  .thailand{position:relative;overflow:hidden;background:
+    linear-gradient(180deg,#FBFBF7 0%,#F4F7F2 100%);}
+  .thailand::before{
+    content:"";position:absolute;top:-140px;right:-100px;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,229,78,.22),transparent 65%);pointer-events:none;z-index:0;
+  }
+  .thailand::after{
+    content:"";position:absolute;bottom:-120px;left:-110px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(107,193,179,.20),transparent 65%);pointer-events:none;z-index:0;
+  }
+  .thailand .wrap{position:relative;z-index:1}
+  .th-feature{
+    display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(34px,5vw,64px);
+    align-items:center;margin-bottom:clamp(56px,7vw,88px);
+  }
+  .th-photos{position:relative;height:clamp(420px,52vw,560px)}
+  .th-photo{position:absolute;border-radius:22px;overflow:hidden;
+    box-shadow:0 30px 60px var(--shadow)}
+  .th-photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+  .th-photo:hover img{transform:scale(1.06)}
+  .th-photo-a{top:0;left:0;width:64%;height:62%;z-index:2;
+    animation:floatA 9s ease-in-out infinite}
+  .th-photo-b{top:14%;right:0;width:46%;height:54%;z-index:3;
+    animation:floatB 11s ease-in-out infinite}
+  .th-photo-c{bottom:0;left:18%;width:54%;height:46%;z-index:1;
+    animation:floatA 13s ease-in-out infinite reverse}
+  @keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .th-tag{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    background:var(--forest);color:#fff;border-radius:60px;padding:13px 22px;
+    display:inline-flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:700;
+    font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+    box-shadow:0 20px 40px rgba(0,0,0,.34);z-index:5;
+    border:1px solid rgba(255,255,255,.18);
+  }
+  .th-tag svg{width:16px;height:16px;color:var(--lime)}
+  .th-numbers{
+    position:relative;background:#fff;border:1px solid var(--divider);border-radius:26px;
+    padding:clamp(28px,3.5vw,38px);box-shadow:0 28px 60px var(--shadow);
+    display:flex;flex-direction:column;gap:22px;
+  }
+  .th-numbers::before{
+    content:"";position:absolute;left:0;top:32px;bottom:32px;width:4px;border-radius:4px;
+    background:linear-gradient(180deg,var(--lime),var(--mint));
+    transform:scaleY(0);transform-origin:top center;transition:transform 1s ease .2s;
+  }
+  .th-numbers.in::before{transform:scaleY(1)}
+  .th-num{display:flex;flex-direction:column;gap:4px;padding-left:14px}
+  .th-num .n{font-family:'Montserrat',sans-serif;font-weight:900;
+    font-size:clamp(36px,4.6vw,48px);color:var(--emerald);line-height:1}
+  .th-num b{font-weight:700;font-size:15.5px;color:var(--forest);margin-top:6px;letter-spacing:.01em}
+  .th-num small{font-size:13px;color:#6a7a73;line-height:1.45}
+  .th-num + .th-num{border-top:1px solid var(--divider);padding-top:22px}
+  .th-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .th-pillar{
+    background:#fff;border:1px solid var(--divider);border-radius:22px;padding:32px 26px 30px;
+    position:relative;overflow:hidden;
+    transition:transform .3s cubic-bezier(.34,1.2,.64,1),box-shadow .3s ease,border-color .3s ease;
+  }
+  .th-pillar::after{
+    content:"";position:absolute;left:26px;right:26px;bottom:0;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,var(--lime),var(--mint));
+    transform:scaleX(0);transform-origin:left center;transition:transform .45s ease;
+  }
+  .th-pillar:hover{transform:translateY(-6px);box-shadow:0 26px 48px var(--shadow);border-color:var(--soft-teal)}
+  .th-pillar:hover::after{transform:scaleX(1)}
+  .th-pillar:hover .th-ico{transform:translateY(-3px) rotate(-4deg)}
+  .th-ico{
+    width:60px;height:60px;border-radius:18px;background:var(--grad-green);
+    display:grid;place-items:center;margin-bottom:22px;
+    box-shadow:0 16px 30px rgba(6,81,63,.24);
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  .th-ico svg{width:28px;height:28px;color:var(--lime)}
+  .th-pillar h3{font-weight:700;font-size:17.5px;color:var(--forest);
+    margin-bottom:10px;letter-spacing:.01em;line-height:1.25}
+  .th-pillar p{font-size:14.5px;color:#54675f;line-height:1.55}
+  @media(max-width:980px){
+    .th-feature{grid-template-columns:1fr;gap:42px}
+    .th-pillars{grid-template-columns:repeat(2,1fr)}
+  }
+  /* Mobile/tablet: switch collage from absolute overlap to a clean grid */
+  @media(max-width:760px){
+    .th-photos{
+      height:auto;display:grid;
+      grid-template-columns:1fr 1fr;gap:12px;
+    }
+    .th-photo{
+      position:relative;top:auto;left:auto;right:auto;bottom:auto;
+      width:100%;height:auto;animation:none;
+    }
+    .th-photo-a{grid-column:1 / -1;aspect-ratio:16/10}
+    .th-photo-b{aspect-ratio:1}
+    .th-photo-c{aspect-ratio:1}
+    .th-tag{
+      left:16px;top:16px;right:auto;bottom:auto;
+      transform:none;
+      font-size:11px;padding:9px 14px;gap:7px;letter-spacing:.05em;
+    }
+    .th-tag svg{width:13px;height:13px}
+  }
+  @media(max-width:560px){
+    .th-pillars{grid-template-columns:1fr;gap:16px}
+  }
+
+  /* ---------- Animations & interactivity ---------- */
+  /* Scroll progress bar */
+  .scroll-bar{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+    background:linear-gradient(90deg,var(--lime),var(--mint) 70%,var(--soft-teal));
+    box-shadow:0 0 14px rgba(201,229,78,.55);
+    transition:width .08s linear;will-change:width;
+  }
+  /* Header solidifies on scroll */
+  header{transition:background .25s ease,box-shadow .25s ease,border-color .25s ease}
+  header.scrolled{background:rgba(248,248,245,.96);box-shadow:0 8px 28px rgba(6,81,63,.08)}
+
+  /* Hero entrance — stagger left column + card */
+  @keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes heroCardIn{from{opacity:0;transform:translateY(40px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .hero-inner > div:first-child > *{opacity:0;animation:heroIn .9s cubic-bezier(.16,.84,.44,1) forwards}
+  .hero-inner > div:first-child > *:nth-child(1){animation-delay:.10s}
+  .hero-inner > div:first-child > *:nth-child(2){animation-delay:.22s}
+  .hero-inner > div:first-child > *:nth-child(3){animation-delay:.34s}
+  .hero-inner > div:first-child > *:nth-child(4){animation-delay:.46s}
+  .hero-inner > div:first-child > *:nth-child(5){animation-delay:.58s}
+  .hero-card{opacity:0;animation:heroCardIn 1s cubic-bezier(.16,.84,.44,1) .40s forwards}
+  /* Slow drift of the hero dot pattern */
+  @keyframes dotDrift{from{background-position:0 0}to{background-position:88px 88px}}
+  .hero-dots{animation:dotDrift 40s linear infinite}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.16,.84,.44,1),transform .9s cubic-bezier(.16,.84,.44,1);will-change:opacity,transform}
+  .reveal.r-left{transform:translateX(-44px)}
+  .reveal.r-right{transform:translateX(44px)}
+  .reveal.in{opacity:1;transform:none}
+  .stagger > *{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.16,.84,.44,1),transform .75s cubic-bezier(.16,.84,.44,1)}
+  .stagger.in > *{opacity:1;transform:none}
+  .stagger.in > *:nth-child(1){transition-delay:.04s}
+  .stagger.in > *:nth-child(2){transition-delay:.12s}
+  .stagger.in > *:nth-child(3){transition-delay:.20s}
+  .stagger.in > *:nth-child(4){transition-delay:.28s}
+  .stagger.in > *:nth-child(5){transition-delay:.36s}
+  .stagger.in > *:nth-child(6){transition-delay:.44s}
+  .stagger.in > *:nth-child(7){transition-delay:.52s}
+
+  /* Hover lifts on additional cards */
+  .stat-card,.pos,.step,.tpill{transition:transform .25s cubic-bezier(.34,1.2,.64,1),box-shadow .25s ease,border-color .25s ease}
+  .stat-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px var(--shadow);border-color:var(--soft-teal)}
+  .pos:hover{transform:translateY(-6px);box-shadow:0 20px 40px var(--shadow);border-color:var(--soft-teal)}
+  .step:hover{transform:translateY(-4px);background:rgba(255,255,255,.10);border-color:rgba(201,229,78,.4)}
+  .tpill:hover{transform:translateY(-3px);box-shadow:0 14px 30px var(--shadow)}
+
+  /* Step number pop on reveal */
+  .step .num{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+  .stagger.in .step .num{animation:numPop .65s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes numPop{from{transform:scale(.5) rotate(-12deg);opacity:.2}to{transform:scale(1) rotate(0);opacity:1}}
+
+  /* Lime button shine sweep on hover */
+  .btn-lime{position:relative;overflow:hidden}
+  .btn-lime::before{
+    content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+    transform:skewX(-18deg);transition:left .7s ease;pointer-events:none;
+  }
+  .btn-lime:hover::before{left:160%}
+
+  /* Nav link underline grow */
+  .nav-links a:not(.nav-cta){position:relative}
+  .nav-links a:not(.nav-cta)::after{
+    content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;
+    background:var(--lime);border-radius:2px;
+    transform:scaleX(0);transform-origin:left center;
+    transition:transform .35s cubic-bezier(.65,0,.35,1);
+  }
+  .nav-links a:not(.nav-cta):hover::after{transform:scaleX(1)}
+
+  /* Logo subtle bob on hover */
+  .logo img,.foot-logo{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+  .logo:hover img{transform:translateY(-2px) rotate(-1.5deg)}
+
+  /* Why-list icon lift */
+  .why-list li .ico{transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
+  .why-list li:hover .ico{transform:translateY(-4px) rotate(-4deg);box-shadow:0 14px 26px var(--shadow)}
+
+  /* Gallery caption rise on hover */
+  .gal .cap{transition:padding-bottom .35s ease}
+  .gal:hover .cap{padding-bottom:24px}
+
+  /* FAQ details — smoother open */
+  details .answer{animation:answerIn .35s ease}
+  @keyframes answerIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero-video{display:none}
+    *{transition:none!important;animation:none!important}
+    .gal:hover img{transform:none}
+    .reveal,.stagger > *,.hero-inner > div:first-child > *,.hero-card{opacity:1!important;transform:none!important}
+    .scroll-bar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-bar" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Happy Care Recruitment">
+      <img src="assets/logo.png" alt="Happy Care Recruitment" width="500" height="281">
+    </a>
+    <nav class="nav-links">
+      <a href="#problem">Herausforderung</a>
+      <a href="#leistung">Leistungen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="https://calendly.com/maximilian-kple/30min" target="_blank" rel="noopener">Beratung buchen</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero" style="padding:0">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim"></div>
+  <div class="hero-dots"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow on-dark">Internationale Pflegekräfte-Vermittlung</span>
+      <h1>75.000 offene Pflegestellen bis 2030.<br><span class="hl">Wir besetzen Ihre.</span></h1>
+      <p class="lede">Happy Care Recruitment vermittelt akademisch ausgebildete, deutschsprachige Pflegekräfte aus Thailand in österreichische Krankenhäuser und Pflegeeinrichtungen — geprüft, begleitet und einsatzbereit.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lime" href="https://calendly.com/maximilian-kple/30min" target="_blank" rel="noopener">
+          Beratungsgespräch buchen
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#ablauf">So funktioniert's</a>
+      </div>
+      <div class="hero-trust">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Bachelor of Nursing</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Deutschniveau B1</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Rot-Weiß-Rot-Karte</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="big"><span>&lt;</span>5<span>%</span></div>
+      <div class="big-label">Abbruchquote dank durchgängiger Begleitung</div>
+      <hr>
+      <ul>
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Komplettes Recruiting &amp; Screening übernehmen wir</li>
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Eigene Sprachschule in Bangkok</li>
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Nostrifikation &amp; Visum end-to-end</li>
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Integrationsbegleitung vor Ort in Österreich</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <span>Akademische Ausbildung</span><span class="sep"></span>
+    <span><b>1.400</b> Krankenhäuser in Thailand</span><span class="sep"></span>
+    <span><b>40+</b> Pflege-Universitäten</span><span class="sep"></span>
+    <span>Standort <b>Leoben</b> &amp; <b>Bangkok</b></span>
+  </div>
+</div>
+
+<!-- Problem -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center">Die Ausgangslage</span>
+      <h2>Der Pflegenotstand lässt sich national nicht mehr decken</h2>
+      <p>Steigende Krankenstände, Überstunden und Burnout setzen Ihr bestehendes Team unter Druck. Der osteuropäische Markt ist ausgeschöpft. Internationale Rekrutierung wird vom Notnagel zur strategischen Personalplanung.</p>
+    </div>
+    <div class="problem-grid stagger">
+      <div class="stat-card"><div class="stat-num"><span data-count="75000">75.000</span></div><div class="stat-label">fehlende Pflegekräfte</div><div class="stat-sub">prognostiziert in Österreich bis 2030</div></div>
+      <div class="stat-card"><div class="stat-num"><span data-count="4">4</span> <span>Jahre</span></div><div class="stat-label">akademisches Studium</div><div class="stat-sub">Bachelor of Nursing der thailändischen Kandidat:innen</div></div>
+      <div class="stat-card"><div class="stat-num">12–14 <span>Mon.</span></div><div class="stat-label">bis zur Einsatzbereitschaft</div><div class="stat-sub">von Ihrer Anfrage bis zur integrierten Pflegekraft</div></div>
+      <div class="stat-card"><div class="stat-num"><span data-count="20" data-suffix="+">20+</span> <span>Jahre</span></div><div class="stat-label">Netzwerk in Thailand</div><div class="stat-sub">persönliche Verbindungen des Gründers Max Wieser</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits -->
+<section id="leistung">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center">Ihr Mehrwert als Einrichtung</span>
+      <h2>Besetzte Stellen — ohne den administrativen Aufwand</h2>
+      <p>Sie definieren den Bedarf, wir liefern die geprüfte Pflegekraft. Den gesamten Prozess dazwischen tragen wir.</p>
+    </div>
+    <div class="ben-grid stagger">
+      <div class="ben"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><h3>Vakanzen geschlossen</h3><p>Wir besetzen Stellen, die sich am heimischen Arbeitsmarkt nicht mehr besetzen lassen — planbar und nachhaltig.</p></div>
+      <div class="ben"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><h3>Akademisch ausgebildet</h3><p>Hoch motivierte Pflegekräfte mit Bachelor of Nursing und verifizierten Qualifikationen — kein Kompromiss bei der Fachlichkeit.</p></div>
+      <div class="ben"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><h3>Vorgeprüfte Kandidat:innen</h3><p>Sourcing, Screening und Eignungsprüfung erledigt unser Bangkok-Team. Sie sparen sich den gesamten Bewerbungsaufwand.</p></div>
+      <div class="ben"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div><h3>Team entlastet</h3><p>Weniger Überstunden, weniger Burnout: zusätzliche Hände entschärfen die Belastung Ihres bestehenden Personals.</p></div>
+      <div class="ben"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Rechtssicher &amp; konform</h3><p>Nostrifikation, Rot-Weiß-Rot-Karte und sämtliche Behördengänge managen wir compliant von A bis Z.</p></div>
+      <div class="ben"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg></div><h3>Bleibende Begleitung</h3><p>Integrationsmanager:innen vor Ort sichern die Eingliederung und sorgen für hohe Bindung statt schneller Fluktuation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Thailand -->
+<section class="thailand">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center">Warum Thailand</span>
+      <h2>Akademischer Pflegesektor. Kultur der Fürsorge.</h2>
+      <p>Während andere Korridore an Tiefe verlieren, verbindet Thailand einen ausgereiften akademischen Pflegesektor mit einer Servicekultur, die weltweit geschätzt wird — und mit einem persönlichen Netzwerk, das wir seit über zwei Jahrzehnten pflegen.</p>
+    </div>
+
+    <div class="th-feature">
+      <div class="th-photos reveal r-left">
+        <div class="th-photo th-photo-a"><img src="assets/thailand-nurse-portrait.jpg" alt="Thailändische Pflegekraft in traditioneller weißer Uniform in einem modernen Krankenhaus in Bangkok" loading="lazy"></div>
+        <div class="th-photo th-photo-b"><img src="assets/thailand-students.jpg" alt="Thailändische Pflege-Studentinnen lernen gemeinsam im universitären Skills-Lab in Bangkok" loading="lazy"></div>
+        <div class="th-photo th-photo-c"><img src="assets/thailand-bedside.jpg" alt="Junge thailändische Pflegekraft hält liebevoll die Hand einer älteren Patientin am Krankenbett" loading="lazy"></div>
+        <div class="th-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Bangkok · Thailand
+        </div>
+      </div>
+      <div class="th-numbers reveal r-right">
+        <div class="th-num"><span class="n"><span data-count="1400">1.400</span></span><b>Krankenhäuser landesweit</b><small>Viele mit internationalem JCI-Klinik-Standard</small></div>
+        <div class="th-num"><span class="n"><span data-count="40" data-suffix="+">40+</span></span><b>Pflege-Universitäten</b><small>Bachelor of Nursing, 4-jähriges Studium</small></div>
+        <div class="th-num"><span class="n"><span data-count="20" data-suffix="+">20+</span></span><b>Jahre Netzwerk vor Ort</b><small>Persönliche Verbindungen des Gründers Max Wieser</small></div>
+      </div>
+    </div>
+
+    <div class="th-pillars stagger">
+      <div class="th-pillar">
+        <div class="th-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h3>Akademisch ausgebildet</h3>
+        <p>Über 40 Universitäten bilden Pflegekräfte auf Bachelor-Niveau aus — ein vierjähriges Studium mit international anschlussfähigem Lehrplan.</p>
+      </div>
+      <div class="th-pillar">
+        <div class="th-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3>Kultur der Fürsorge</h3>
+        <p>Familienverband, Respekt vor älteren Menschen und ausgeprägte Gastfreundschaft prägen die Pflegehaltung — ein Vorteil besonders in Langzeit- und Geriatriepflege.</p>
+      </div>
+      <div class="th-pillar">
+        <div class="th-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+        </div>
+        <h3>Internationaler Standard</h3>
+        <p>Thailand zählt weltweit zu den führenden Destinationen für Medizintourismus. JCI-akkreditierte Häuser setzen Maßstäbe, die unsere Kandidat:innen prägen.</p>
+      </div>
+      <div class="th-pillar">
+        <div class="th-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </div>
+        <h3>Über 20 Jahre Netzwerk</h3>
+        <p>Maximilian Wieser ist seit zwei Jahrzehnten persönlich in Thailand aktiv. Wir rekrutieren über Vertrauen — nicht über anonyme Jobbörsen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bangkok school -->
+<section class="school">
+  <div class="wrap split">
+    <div class="split-media collage reveal r-left">
+      <div class="c c-main">
+        <img src="assets/classroom-1.jpg" alt="Deutschunterricht in der hauseigenen HappyCare-Sprachschule in Bangkok" loading="lazy" width="1600" height="1067">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg> Eigene Schule in Bangkok</div>
+      </div>
+      <div class="c"><img src="assets/classroom-4.jpg" alt="Teilnehmerin im Deutschkurs in Bangkok" loading="lazy" width="1600" height="1067"></div>
+      <div class="c"><img src="assets/classroom-3.jpg" alt="Gruppenunterricht in der HappyCare-Sprachschule" loading="lazy" width="1600" height="1067"></div>
+    </div>
+    <div class="reveal r-right">
+      <span class="eyebrow">Sprach- &amp; Kulturvorbereitung</span>
+      <h2>Deutsch auf B1 — bevor die Reise beginnt</h2>
+      <p style="font-size:17px;color:#3d524b;margin-top:16px">In unserer hauseigenen Sprachschule in Bangkok unterrichten muttersprachliche Lehrkräfte pflegespezifisches Deutsch. So beherrschen die Pflegekräfte die Fachterminologie für den Stationsalltag — nicht erst nach Ankunft, sondern davor.</p>
+      <ul class="check-list">
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Muttersprachliche Lehrkräfte, in-house — nicht ausgelagert</li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Pflegespezifisches Curriculum, Zielniveau B1</li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>10–14 Monate Vorbereitung, inkl. Kulturtraining</li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Unterkunft &amp; Lebenshaltung von uns vorfinanziert</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process" id="ablauf">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center on-dark">Der Ablauf für Einrichtungen</span>
+      <h2>In fünf Schritten zur einsatzbereiten Pflegekraft</h2>
+      <p>Transparent, planbar und mit klaren Verantwortlichkeiten — von der ersten Beratung bis zur Integration in Ihr Team.</p>
+    </div>
+    <div class="steps stagger">
+      <div class="step"><div class="num">1</div><h3>Beratung</h3><p>Wir präsentieren Prozess und Leistungen und dokumentieren Ihren konkreten Personalbedarf.</p></div>
+      <div class="step"><div class="num">2</div><h3>Anfrage</h3><p>Nach Vereinbarung der Konditionen fordern Sie die gewünschten Pflegekräfte formell an.</p></div>
+      <div class="step"><div class="num">3</div><h3>Auswahl</h3><p>Unser Bangkok-Team identifiziert und prüft passende Kandidat:innen aus dem Universitätsnetzwerk.</p></div>
+      <div class="step"><div class="num">4</div><h3>Ausbildung</h3><p>10–14 Monate Deutsch- und Kulturtraining in unserer eigenen Sprachschule in Bangkok.</p></div>
+      <div class="step"><div class="num">5</div><h3>Integration</h3><p>Ankunft, Onboarding und Begleitung vor Ort — die Pflegekraft wird Teil Ihres Teams.</p></div>
+    </div>
+    <p class="process-foot">Gesamtdauer von der Anfrage bis zum Einsatz: <b>12–14 Monate</b></p>
+  </div>
+</section>
+
+<!-- Positions -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center">Qualifikationsstufen</span>
+      <h2>Ein klarer Karriereweg in Ihrer Einrichtung</h2>
+      <p>Die Pflegekraft startet als Pflegeassistenz und entwickelt sich über die Nostrifikation zur diplomierten Fachkraft — strukturiert begleitet.</p>
+    </div>
+    <div class="pos-flow stagger">
+      <div class="pos"><div class="tag">PA</div><div class="full">Pflegeassistenz</div><p>Einstiegsrolle direkt bei Ankunft, mit klaren Entwicklungspfaden.</p></div>
+      <div class="pos-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="pos"><div class="tag">PFA</div><div class="full">Pflegefachassistenz</div><p>Aufbaurolle während die Nostrifikation läuft.</p></div>
+      <div class="pos-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="pos"><div class="tag">DGKP</div><div class="full">Dipl. Gesundheits- &amp; Krankenpflege</div><p>Voll qualifizierte Pflegekraft nach abgeschlossener Nostrifikation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center">Einblicke</span>
+      <h2>Vom Hörsaal in Bangkok an das Bett in Österreich</h2>
+    </div>
+    <div class="gal-grid stagger">
+      <div class="gal"><img src="assets/classroom-4.jpg" alt="Deutschunterricht in der HappyCare-Sprachschule in Bangkok" loading="lazy"><div class="cap"><small>Bangkok</small>Sprachschule, Niveau B1</div></div>
+      <div class="gal"><img src="assets/life-ward.jpg" alt="Thailändische Pflegekraft mit Tablet auf einer österreichischen Station" loading="lazy"><div class="cap"><small>Fachkompetenz</small>Akademisch ausgebildet</div></div>
+      <div class="gal"><img src="assets/life-care.jpg" alt="Pflegekraft hält die Hand einer älteren Patientin" loading="lazy"><div class="cap"><small>Haltung</small>Pflege mit Empathie</div></div>
+      <div class="gal"><img src="assets/life-handshake.jpg" alt="Begrüßung im Team einer österreichischen Klinik" loading="lazy"><div class="cap"><small>Partnerschaft</small>Teil Ihres Teams</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section>
+  <div class="wrap why-grid">
+    <div class="why-visual reveal r-left">
+      <div class="quote-mark">&ldquo;</div>
+      <blockquote>Wir übernehmen Verantwortung für den gesamten Weg — von der ersten Anfrage bis weit über die Ankunft hinaus. Das unterscheidet uns von Vermittlern, die nach der Platzierung verschwinden.</blockquote>
+      <div class="author">
+        <div class="av"><img src="assets/max.jpg" alt="Maximilian Wieser, Gründer von Happy Care Recruitment"></div>
+        <div><b>Maximilian Wieser</b><span>Gründer &amp; Geschäftsführer, Happy Care Recruitment</span></div>
+      </div>
+    </div>
+    <div class="reveal r-right">
+      <span class="eyebrow">Warum Happy Care</span>
+      <h2 style="margin-bottom:30px">End-to-End statt nur Vermittlung</h2>
+      <ul class="why-list">
+        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div><h3>Spezialisierung auf Thailand</h3><p>Während andere aus den Philippinen oder Osteuropa rekrutieren, schöpfen wir aus Thailands akademischem Pflegepool mit internationalem Klinik-Standard.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div><div><h3>Eigene Sprachschule in Bangkok</h3><p>Pflegespezifisches Deutsch bis Niveau B1, unterrichtet von muttersprachlichen Lehrkräften — nicht ausgelagert, sondern in-house.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div><h3>Vorfinanzierung der Ausbildung</h3><p>Wir tragen Training, Unterkunft und Lebenshaltung in Bangkok vor — Sie zahlen erst bei erfolgreicher Platzierung.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div><h3>Integrationsteam in Österreich</h3><p>Dedizierte Integrationsmanager:innen begleiten Wohnung, Alltag und Eingliederung — der Schlüssel zu unter 5 % Abbruchquote.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Trust pills -->
+<section style="padding-bottom:clamp(40px,5vw,60px)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center">Rechtlicher Rahmen</span>
+      <h2>Vollständig konform mit dem österreichischen Recht</h2>
+    </div>
+    <div class="trust-pills stagger">
+      <div class="tpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg><span><b>Nostrifikation</b> · Anerkennung der Qualifikation</span></div>
+      <div class="tpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span><b>Rot-Weiß-Rot-Karte</b> · Arbeitsvisum für Mangelberufe</span></div>
+      <div class="tpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span><b>Deutschniveau B1</b> · pflegespezifisches Curriculum</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center">Häufige Fragen</span>
+      <h2>Was Einrichtungen am häufigsten fragen</h2>
+    </div>
+    <div class="faq stagger">
+      <details open><summary>Wie gut ist die fachliche Ausbildung der Pflegekräfte?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Alle Kandidat:innen halten einen Bachelor of Nursing — ein vierjähriges akademisches Studium, das das Ausbildungsniveau vieler anderer Rekrutierungskorridore übertrifft. Thailand verfügt über rund 40 Universitäten und Pflegeschulen mit internationalem Standard und über 1.400 Krankenhäuser.</div></details>
+      <details><summary>Wie ist das Deutschniveau bei Ankunft?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Mindestens Niveau B1. Das Training erfolgt in unserer eigenen Sprachschule in Bangkok durch muttersprachliche Lehrkräfte mit einem pflegespezifischen Curriculum — die Pflegekräfte beherrschen also die Fachterminologie für den Stationsalltag.</div></details>
+      <details><summary>Ist der gesamte Prozess rechtlich abgesichert?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Ja. Wir managen die Nostrifikation (formelle Anerkennung der ausländischen Qualifikation) sowie die Rot-Weiß-Rot-Karte für Mangelberufe vollständig. Sämtliche Dokumente, Übersetzungen und Behördengänge übernehmen wir end-to-end.</div></details>
+      <details><summary>Wie hoch ist das Risiko, dass eine Pflegekraft wieder abspringt?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Unsere Abbruchquote liegt unter 5 %. Wir geben Kandidat:innen vorab einen realistischen Einblick in Arbeit und Leben in Österreich, das lange Training filtert auf echtes Commitment, und unsere Integrationsmanager:innen vor Ort fangen Isolation und Kulturschock früh ab.</div></details>
+      <details><summary>Was kostet die Vermittlung und wann zahlen wir?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Wir arbeiten mit einer Vermittlungsgebühr auf Arbeitgeberseite — die Pflegekraft selbst zahlt nichts. Training, Unterkunft und Lebenshaltung in Bangkok finanzieren wir vor; die Gebühr fällt erst bei erfolgreicher Platzierung an. Die konkreten Konditionen besprechen wir im Erstgespräch.</div></details>
+      <details><summary>Wie schnell ist eine Pflegekraft einsatzbereit?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">In der Regel 12–14 Monate ab Ihrer formellen Anfrage. Diese Zeit umfasst Auswahl, 10–14 Monate Sprach- und Kulturtraining sowie Visum und Anreise. Es ist ein planbarer, strukturierter Vorlauf — keine kurzfristige Personalleihe.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap cta-grid">
+    <div class="reveal r-left">
+      <span class="eyebrow on-dark">Nächster Schritt</span>
+      <h2>Besprechen wir Ihren <span class="hl">Personalbedarf</span></h2>
+      <p>30 Minuten, unverbindlich. Wir zeigen Ihnen den Prozess, beantworten Ihre Fragen und prüfen gemeinsam, ob internationale Rekrutierung zu Ihrer Einrichtung passt.</p>
+      <a class="btn btn-lime" href="https://calendly.com/maximilian-kple/30min" target="_blank" rel="noopener">
+        Beratungsgespräch buchen
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <div class="hero-trust">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Unverbindlich</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Persönlich mit dem Gründer</div>
+      </div>
+    </div>
+    <div class="cta-media reveal r-right">
+      <img src="assets/life-cta.jpg" alt="Thailändische Pflegekraft betreut einen älteren Patienten mit Empathie" loading="lazy" width="1600" height="1195">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="assets/logo-white.png" alt="Happy Care Recruitment" width="500" height="281">
+        <p>Spezialisierte Vermittlung akademisch ausgebildeter Pflegekräfte aus Thailand in österreichische Gesundheitseinrichtungen — geprüft, sprachlich vorbereitet und durchgängig begleitet.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigation</h4>
+        <a href="#problem">Herausforderung</a>
+        <a href="#leistung">Leistungen</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h4>Kontakt</h4>
+        <address>Happycare Recruitment GmbH<br>Gösserstraße 55<br>8700 Leoben, Österreich</address>
+        <a href="tel:+436766455276">+43 676 64 55 276</a>
+        <a href="mailto:office@happycare-recruitment.at">office@happycare-recruitment.at</a>
+        <a href="https://calendly.com/maximilian-kple/30min" target="_blank" rel="noopener">Beratung buchen</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Happycare Recruitment GmbH. Alle Rechte vorbehalten.</span>
+      <div class="foot-legal">
+        <button type="button" data-modal-open="impressum">Impressum</button>
+        <button type="button" data-modal-open="datenschutz">Datenschutzerklärung</button>
+        <button type="button" data-modal-open="cookies">Cookie-Einstellungen</button>
+      </div>
+      <span>Leoben · Bangkok</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Cookie banner -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie-Hinweis">
+  <h4>Datenschutz &amp; Cookies</h4>
+  <p>Wir verwenden technisch notwendige Speichervorgänge. Mit Ihrer Einwilligung laden wir Google Fonts zur typografischen Darstellung. Details in unserer <button class="link-btn" data-modal-open="datenschutz">Datenschutzerklärung</button>.</p>
+  <div class="cookie-actions">
+    <button class="btn-ck btn-ck-accept" id="ckAcceptAll" type="button">Alle akzeptieren</button>
+    <button class="btn-ck btn-ck-reject" id="ckRejectAll" type="button">Nur notwendige</button>
+    <button class="btn-ck btn-ck-settings" type="button" data-modal-open="cookies">Einstellungen</button>
+  </div>
+</div>
+
+<!-- Impressum -->
+<div class="modal" id="modal-impressum" role="dialog" aria-modal="true" aria-labelledby="modal-impressum-h" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modal-impressum-h">Impressum</h3>
+      <button class="modal-close" type="button" aria-label="Schließen" data-modal-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <h4>Angaben gemäß § 5 ECG &amp; § 25 MedienG</h4>
+      <address>
+        <strong>Happycare Recruitment GmbH</strong><br>
+        Gösserstraße 55<br>
+        8700 Leoben, Österreich
+      </address>
+      <h4>Kontakt</h4>
+      <p>
+        Geschäftsführer: <strong>Maximilian Wieser</strong><br>
+        Telefon: <a href="tel:+436766455276">+43 676 64 55 276</a><br>
+        E-Mail: <a href="mailto:office@happycare-recruitment.at">office@happycare-recruitment.at</a><br>
+        Web: <a href="https://happycare-recruitment.at" target="_blank" rel="noopener">happycare-recruitment.at</a>
+      </p>
+      <h4>Unternehmensgegenstand</h4>
+      <p>Vermittlung akademisch ausgebildeter Pflegekräfte aus Thailand an österreichische Gesundheits- und Pflegeeinrichtungen, einschließlich Sprach- und Kulturvorbereitung sowie Integrationsbegleitung.</p>
+      <h4>Firmenbuch</h4>
+      <p>
+        Firmenbuchnummer: <strong>FN 628590 y</strong><br>
+        Firmenbuchgericht: <strong>Landesgericht Leoben</strong><br>
+        UID-Nummer: <span class="placeholder">[ATU … ergänzen]</span>
+      </p>
+      <h4>Aufsichtsbehörde / Berufsrecht</h4>
+      <p>
+        Gewerbe: <strong>Arbeitsvermittlung / Personaldienstleistung</strong><br>
+        Aufsichtsbehörde: <strong>Bezirkshauptmannschaft Leoben</strong><br>
+        Kammer: <strong>Wirtschaftskammer Steiermark</strong><br>
+        Anwendbare Rechtsvorschrift: Gewerbeordnung (GewO 1994), Arbeitsmarktförderungsgesetz (AMFG) — abrufbar unter <a href="https://www.ris.bka.gv.at" target="_blank" rel="noopener">ris.bka.gv.at</a>
+      </p>
+      <h4>Online-Streitbeilegung</h4>
+      <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <h4>Haftungsausschluss</h4>
+      <p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+      <h4>Bildrechte</h4>
+      <p>Verwendete Fotografien stammen aus eigenen Beständen, lizenzfreien Quellen sowie KI-gestützter Bilderzeugung für redaktionelle Zwecke. Personen auf KI-generierten Bildern sind, sofern nicht ausdrücklich gekennzeichnet, nicht reale Mitarbeitende.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Datenschutzerklärung -->
+<div class="modal" id="modal-datenschutz" role="dialog" aria-modal="true" aria-labelledby="modal-datenschutz-h" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modal-datenschutz-h">Datenschutzerklärung</h3>
+      <button class="modal-close" type="button" aria-label="Schließen" data-modal-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>Der Schutz Ihrer personenbezogenen Daten ist uns ein wichtiges Anliegen. Wir verarbeiten Ihre Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG 2021).</p>
+
+      <h4>1. Verantwortlicher</h4>
+      <address>
+        <strong>Happycare Recruitment GmbH</strong><br>
+        Gösserstraße 55, 8700 Leoben, Österreich<br>
+        Telefon: <a href="tel:+436766455276">+43 676 64 55 276</a><br>
+        E-Mail: <a href="mailto:office@happycare-recruitment.at">office@happycare-recruitment.at</a>
+      </address>
+
+      <h4>2. Server-Logfiles</h4>
+      <p>Beim Aufruf dieser Website werden durch unseren Hosting-Provider automatisch Informationen erfasst:</p>
+      <ul>
+        <li>Browsertyp und -version</li>
+        <li>verwendetes Betriebssystem</li>
+        <li>Referrer URL</li>
+        <li>IP-Adresse (gekürzt/anonymisiert)</li>
+        <li>Datum und Uhrzeit des Zugriffs</li>
+      </ul>
+      <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der technischen Bereitstellung und Sicherheit). Speicherdauer: maximal 30 Tage.</p>
+
+      <h4>3. Cookies und vergleichbare Technologien</h4>
+      <p>Diese Website verwendet ausschließlich technisch notwendigen <strong>LocalStorage</strong> zur Speicherung Ihrer Cookie-Einwilligung (Schlüssel <code>hcr_consent_v1</code>). Es werden keine Tracking-, Analyse- oder Marketing-Cookies eingesetzt.</p>
+
+      <h4>4. Google Fonts</h4>
+      <p>Wir binden — sofern Sie einwilligen — Schriftarten von <strong>Google Fonts</strong> ein (Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Beim Aufruf wird Ihre IP-Adresse an Google übertragen. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Sie können die Einwilligung jederzeit über die <button class="link-btn" data-modal-open="cookies">Cookie-Einstellungen</button> widerrufen. Datenschutzinformationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
+
+      <h4>5. Terminbuchung (Calendly)</h4>
+      <p>Für die Online-Terminvereinbarung verlinken wir auf den externen Dienst <strong>Calendly</strong> (Calendly LLC, USA). Eine Datenübertragung an Calendly findet erst statt, wenn Sie aktiv auf die Schaltfläche „Beratungsgespräch buchen“ klicken und auf die Calendly-Plattform weitergeleitet werden. Dabei werden auch Daten in die USA übertragen; Calendly LLC ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertragsverhältnisses).</p>
+
+      <h4>6. Hosting</h4>
+      <p>Diese Website wird gehostet bei <strong>World4You Internet Services GmbH</strong>, Hafenstraße 35, 4020 Linz, Österreich (<a href="https://www.world4you.com" target="_blank" rel="noopener">world4you.com</a>). Die Datenverarbeitung erfolgt ausschließlich innerhalb der Europäischen Union. Ein Auftragsverarbeitungsvertrag gemäß Art. 28 DSGVO liegt vor.</p>
+
+      <h4>7. Empfänger und Drittlandübermittlung</h4>
+      <p>Eine Übermittlung Ihrer Daten in Drittländer erfolgt nur, soweit dies oben (Google Fonts, Calendly) ausdrücklich beschrieben ist und auf Grundlage geeigneter Garantien (EU-U.S. Data Privacy Framework, Standardvertragsklauseln).</p>
+
+      <h4>8. Ihre Rechte</h4>
+      <p>Sie haben jederzeit das Recht auf:</p>
+      <ul>
+        <li>Auskunft (Art. 15 DSGVO)</li>
+        <li>Berichtigung (Art. 16 DSGVO)</li>
+        <li>Löschung (Art. 17 DSGVO)</li>
+        <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+        <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+        <li>Widerspruch (Art. 21 DSGVO)</li>
+        <li>Widerruf erteilter Einwilligungen (Art. 7 Abs. 3 DSGVO)</li>
+      </ul>
+      <p>Beschwerderecht bei der Aufsichtsbehörde: <strong>Österreichische Datenschutzbehörde</strong>, Barichgasse 40–42, 1030 Wien, <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">dsb.gv.at</a>.</p>
+
+      <h4>9. Stand &amp; Änderung dieser Erklärung</h4>
+      <p>Stand: <strong>Juni 2026</strong>. Wir behalten uns vor, diese Datenschutzerklärung an geänderte rechtliche Anforderungen anzupassen.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Cookie-Einstellungen -->
+<div class="modal" id="modal-cookies" role="dialog" aria-modal="true" aria-labelledby="modal-cookies-h" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modal-cookies-h">Cookie-Einstellungen</h3>
+      <button class="modal-close" type="button" aria-label="Schließen" data-modal-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>Sie können selbst entscheiden, welche Kategorien Sie zulassen. Notwendige Speichervorgänge sind für den Betrieb der Website erforderlich und nicht deaktivierbar.</p>
+
+      <div class="ck-cat">
+        <div class="ck-cat-head">
+          <h5>Notwendig</h5>
+          <button class="ck-toggle on locked" type="button" aria-label="Notwendig — immer aktiv" disabled></button>
+        </div>
+        <p>Speichert ausschließlich Ihre Cookie-Auswahl im LocalStorage Ihres Browsers, damit dieser Hinweis nicht bei jedem Besuch erneut erscheint.</p>
+      </div>
+
+      <div class="ck-cat">
+        <div class="ck-cat-head">
+          <h5>Funktional · Google Fonts</h5>
+          <button class="ck-toggle" id="tg-functional" type="button" aria-label="Google Fonts ein-/ausschalten"></button>
+        </div>
+        <p>Lädt die Schriftarten „Montserrat“ und „Poppins“ von Google Fonts (Google Ireland Limited). Wenn deaktiviert, werden Systemschriften des Geräts verwendet. Bei Aktivierung wird Ihre IP-Adresse an Google übertragen.</p>
+      </div>
+
+      <div class="ck-foot">
+        <button class="btn-ck btn-ck-accept" id="ckSavePrefs" type="button">Auswahl speichern</button>
+        <button class="btn-ck btn-ck-reject" id="ckAcceptAll2" type="button">Alle akzeptieren</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.querySelector('.scroll-bar');
+  var hdr = document.querySelector('header');
+  var docEl = document.documentElement;
+
+  function onScroll(){
+    var max = docEl.scrollHeight - docEl.clientHeight;
+    var pct = max > 0 ? (docEl.scrollTop / max) * 100 : 0;
+    if(bar) bar.style.width = pct + '%';
+    if(hdr) hdr.classList.toggle('scrolled', docEl.scrollTop > 20);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if(reduced) return;
+
+  if('IntersectionObserver' in window){
+    var revealIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          revealIO.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.14, rootMargin:'0px 0px -50px 0px'});
+    document.querySelectorAll('.reveal, .stagger').forEach(function(el){ revealIO.observe(el); });
+
+    var fmt = function(n){ return n.toLocaleString('de-DE'); };
+    var countIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el = e.target;
+        var target = parseInt(el.getAttribute('data-count'), 10);
+        var suffix = el.getAttribute('data-suffix') || '';
+        var dur = 1500;
+        var start = null;
+        function tick(ts){
+          if(start === null) start = ts;
+          var p = Math.min(1, (ts - start) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(Math.round(target * eased)) + suffix;
+          if(p < 1) requestAnimationFrame(tick);
+        }
+        el.textContent = fmt(0) + suffix;
+        requestAnimationFrame(tick);
+        countIO.unobserve(el);
+      });
+    }, {threshold:0.6});
+    document.querySelectorAll('[data-count]').forEach(function(el){ countIO.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal, .stagger').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+
+/* ---------- GDPR consent + modals ---------- */
+(function(){
+  var CONSENT_KEY = 'hcr_consent_v1';
+  var FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap';
+  var fontsLoaded = false;
+
+  function loadGoogleFonts(){
+    if(fontsLoaded) return;
+    fontsLoaded = true;
+    var pc1 = document.createElement('link'); pc1.rel='preconnect'; pc1.href='https://fonts.googleapis.com';
+    var pc2 = document.createElement('link'); pc2.rel='preconnect'; pc2.href='https://fonts.gstatic.com'; pc2.crossOrigin='';
+    var link = document.createElement('link'); link.rel='stylesheet'; link.href=FONTS_HREF;
+    document.head.appendChild(pc1); document.head.appendChild(pc2); document.head.appendChild(link);
+  }
+
+  function readConsent(){
+    try { return JSON.parse(localStorage.getItem(CONSENT_KEY)); } catch(e){ return null; }
+  }
+  function writeConsent(c){
+    c.timestamp = new Date().toISOString();
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(c)); } catch(e){}
+  }
+
+  function applyConsent(c){
+    if(c && c.functional) loadGoogleFonts();
+  }
+
+  var banner = document.getElementById('cookieBanner');
+  function showBanner(){ if(banner) banner.classList.add('show'); }
+  function hideBanner(){ if(banner) banner.classList.remove('show'); }
+
+  /* Modal handling */
+  function openModal(id){
+    var m = document.getElementById('modal-' + id);
+    if(!m) return;
+    m.classList.add('open');
+    m.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    if(id === 'cookies') syncToggles();
+  }
+  function closeModal(m){
+    m.classList.remove('open');
+    m.setAttribute('aria-hidden','true');
+    if(!document.querySelector('.modal.open')) document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function(e){
+    var openTrigger = e.target.closest('[data-modal-open]');
+    if(openTrigger){ e.preventDefault(); openModal(openTrigger.getAttribute('data-modal-open')); return; }
+    var closeTrigger = e.target.closest('[data-modal-close]');
+    if(closeTrigger){ var m = closeTrigger.closest('.modal'); if(m) closeModal(m); return; }
+    if(e.target.classList && e.target.classList.contains('modal')) closeModal(e.target);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      var openM = document.querySelector('.modal.open');
+      if(openM) closeModal(openM);
+    }
+  });
+
+  /* Toggle UI */
+  var tgFn = document.getElementById('tg-functional');
+  function syncToggles(){
+    var c = readConsent() || {functional:false};
+    if(tgFn) tgFn.classList.toggle('on', !!c.functional);
+  }
+  if(tgFn){
+    tgFn.addEventListener('click', function(){ tgFn.classList.toggle('on'); });
+  }
+
+  /* Banner buttons */
+  function setAndClose(c, alsoCloseModals){
+    writeConsent(c);
+    applyConsent(c);
+    hideBanner();
+    if(alsoCloseModals){
+      document.querySelectorAll('.modal.open').forEach(closeModal);
+    }
+  }
+  var btnAccept = document.getElementById('ckAcceptAll');
+  var btnReject = document.getElementById('ckRejectAll');
+  var btnSave   = document.getElementById('ckSavePrefs');
+  var btnAccept2= document.getElementById('ckAcceptAll2');
+  if(btnAccept)  btnAccept.addEventListener('click', function(){ setAndClose({necessary:true,functional:true}); });
+  if(btnReject)  btnReject.addEventListener('click', function(){ setAndClose({necessary:true,functional:false}); });
+  if(btnAccept2) btnAccept2.addEventListener('click', function(){ setAndClose({necessary:true,functional:true}, true); });
+  if(btnSave)    btnSave.addEventListener('click',   function(){
+    setAndClose({necessary:true,functional: tgFn ? tgFn.classList.contains('on') : false}, true);
+  });
+
+  /* Init */
+  var existing = readConsent();
+  if(existing){
+    applyConsent(existing);
+  } else {
+    setTimeout(showBanner, 600);
+  }
+})();
+</script>
+
+</body>
+</html>
