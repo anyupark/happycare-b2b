@@ -1582,11 +1582,12 @@
         throw new Error((r.data && r.data.message) || 'submit_failed');
       }
     })
-    .catch(function(){
+    .catch(function(err){
       submitBtn.disabled = false;
       if(btnLabel){ btnLabel.textContent = prev || 'Beratung vereinbaren'; }
       if(window.hcaptcha){ try { window.hcaptcha.reset(); } catch(e){} }
-      showError('Das Absenden hat leider nicht geklappt. Bitte versuchen Sie es erneut oder kontaktieren Sie uns direkt: <a href="tel:+436766455276">+43 676 64 55 276</a> · <a href="mailto:office@happycare-recruitment.at">office@happycare-recruitment.at</a>.');
+      try { console.error('[HappyCare form] submit failed:', err); } catch(e){}
+      showError('Diagnose: <strong>' + ((err && err.message) ? err.message : String(err)) + '</strong> — bitte diese Meldung an uns weitergeben. Oder rufen Sie uns direkt an: <a href="tel:+436766455276">+43 676 64 55 276</a>.');
     });
   });
 })();
