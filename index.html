@@ -130,6 +130,7 @@
   .hero-card .big{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(54px,7vw,74px);line-height:1;color:var(--lime)}
   .hero-card .big span{font-size:.46em;vertical-align:top}
   .hero-card .big-label{font-weight:600;font-size:16px;color:#fff;margin-top:6px}
+  .hero-card .claim{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(25px,3.3vw,32px);line-height:1.14;letter-spacing:-.01em;color:var(--lime)}
   .hero-card hr{border:none;border-top:1px solid rgba(255,255,255,.18);margin:24px 0}
   .hero-card ul{list-style:none;display:flex;flex-direction:column;gap:14px}
   .hero-card li{display:flex;gap:13px;align-items:flex-start;font-size:15px;color:rgba(255,255,255,.92)}
@@ -222,16 +223,23 @@
   .gal .cap small{display:block;font-weight:500;font-size:12.5px;color:var(--lime);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
 
   /* Why us */
-  .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(34px,5vw,54px);align-items:center}
-  .why-visual{background:var(--grad-green);border-radius:28px;padding:clamp(30px,4vw,44px);color:#fff;box-shadow:0 30px 60px var(--shadow);position:relative;overflow:hidden}
+  .why-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(34px,5vw,54px);align-items:start}
+  .why-visual{background:var(--grad-green);border-radius:28px;--wv-pad:clamp(30px,4vw,44px);padding:var(--wv-pad);color:#fff;box-shadow:0 30px 60px var(--shadow);position:relative;overflow:hidden}
   .why-visual::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(201,229,78,.18),transparent 65%);bottom:-120px;left:-90px}
-  .why-visual .quote-mark{font-family:'Montserrat',sans-serif;font-weight:900;font-size:90px;line-height:.6;color:var(--lime);opacity:.55}
   .why-visual blockquote{font-size:clamp(18px,2.4vw,21px);font-weight:500;line-height:1.5;margin:14px 0 26px;position:relative}
   .why-visual .author{display:flex;align-items:center;gap:14px;position:relative}
   .why-visual .author .av{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;overflow:hidden;font-family:'Montserrat',sans-serif;font-weight:800;color:var(--lime);font-size:18px;flex-shrink:0;border:2px solid rgba(255,255,255,.25)}
   .why-visual .author .av img{width:100%;height:100%;object-fit:cover}
   .why-visual .author b{display:block;font-weight:700;font-size:16px}
   .why-visual .author span{font-size:13.5px;color:rgba(255,255,255,.8)}
+  .why-visual .vt{position:relative;overflow:hidden;margin:calc(-1*var(--wv-pad)) calc(-1*var(--wv-pad)) 20px;aspect-ratio:16/9;background:#04382b}
+  .why-visual .vt video{width:100%;height:100%;object-fit:cover;display:block}
+  .why-visual .vt::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,54,42,0) 52%,rgba(4,54,42,.34));transition:opacity .3s}
+  .why-visual .vt-play{position:absolute;inset:0;margin:auto;z-index:2;width:70px;height:70px;border-radius:50%;border:none;cursor:pointer;background:var(--lime);color:var(--forest);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .2s ease,background .2s ease}
+  .why-visual .vt-play svg{width:26px;height:26px;margin-left:3px}
+  .why-visual .vt-play:hover{transform:scale(1.09);background:var(--fresh-lime)}
+  .why-visual .vt.playing .vt-play{display:none}
+  .why-visual .vt.playing::after{opacity:0}
   .why-list{list-style:none;display:flex;flex-direction:column;gap:22px}
   .why-list li{display:flex;gap:18px}
   .why-list .ico{width:48px;height:48px;border-radius:14px;background:#fff;border:1px solid var(--divider);display:grid;place-items:center;flex-shrink:0;box-shadow:0 8px 18px var(--shadow)}
@@ -268,6 +276,49 @@
   .cta-media img{width:100%;height:100%;object-fit:cover}
   .cta .hero-trust{margin-top:26px}
 
+  /* Callback lead form (CTA) */
+  .cta-form-wrap{position:relative}
+  .lead-form{background:#fff;border-radius:26px;padding:clamp(24px,3vw,34px);box-shadow:0 30px 64px rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.5)}
+  .lead-form h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(19px,2.4vw,22px);color:var(--forest);letter-spacing:-.01em;margin-bottom:5px}
+  .lead-form .lf-sub{font-size:14px;color:#54675f;margin-bottom:22px;line-height:1.5}
+  .field{margin-bottom:15px}
+  .field > label,.pill-block > .lbl{display:block;font-weight:600;font-size:13px;color:var(--charcoal);margin-bottom:7px;letter-spacing:.01em}
+  .field .req,.pill-block .req{color:var(--emerald)}
+  .lead-form input[type=text],.lead-form input[type=tel],.lead-form input[type=email],.lead-form select,.lead-form textarea{
+    width:100%;font-family:'Poppins',sans-serif;font-size:15px;color:var(--charcoal);
+    padding:12px 14px;border:1.5px solid var(--divider);border-radius:12px;background:#fff;
+    transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none;
+  }
+  .lead-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F7B68' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:17px;padding-right:40px}
+  .lead-form textarea{min-height:82px;resize:vertical}
+  .lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 3px rgba(15,123,104,.14)}
+  .lead-form input::placeholder,.lead-form textarea::placeholder{color:#9aa8a2}
+  .fld-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pill-block{margin-bottom:16px}
+  .pill-block .lbl{margin-bottom:9px}
+  .pill-group{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{position:relative;cursor:pointer;line-height:1}
+  .pill input{position:absolute;opacity:0;width:0;height:0}
+  .pill span{display:inline-flex;align-items:center;padding:9px 15px;border:1.5px solid var(--divider);border-radius:50px;font-size:13.5px;font-weight:600;color:var(--charcoal);background:#fff;transition:background .15s,border-color .15s,color .15s;user-select:none}
+  .pill:hover span{border-color:var(--mint)}
+  .pill input:checked + span{background:var(--forest);border-color:var(--forest);color:var(--lime)}
+  .pill input:focus-visible + span{box-shadow:0 0 0 3px rgba(15,123,104,.22)}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin:8px 0 20px;font-size:13px;color:#54675f;line-height:1.5}
+  .consent input{margin-top:2px;width:17px;height:17px;flex-shrink:0;accent-color:var(--forest)}
+  .consent .link-btn{color:var(--emerald);text-decoration:underline;background:none;border:none;padding:0;font:inherit;cursor:pointer}
+  .lead-form .btn{width:100%}
+  .lf-fineprint{font-size:12px;color:#8a978f;text-align:center;margin-top:13px}
+  .h-captcha{margin:2px 0 14px}
+  .h-captcha:empty{margin:0}
+  .hp-field{position:absolute!important;left:-9999px;opacity:0;height:0;width:0;overflow:hidden}
+  .lf-error{display:none;background:rgba(190,55,55,.08);border:1px solid rgba(190,55,55,.32);color:#a83232;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:15px;line-height:1.5}
+  .lf-error a{color:#a83232;text-decoration:underline}
+  .form-success{background:#fff;border-radius:26px;padding:clamp(32px,4vw,48px) clamp(24px,3vw,40px);text-align:center;box-shadow:0 30px 64px rgba(0,0,0,.34)}
+  .form-success .fs-ic{width:64px;height:64px;border-radius:50%;background:rgba(201,229,78,.28);display:grid;place-items:center;margin:0 auto 20px}
+  .form-success .fs-ic svg{width:32px;height:32px;color:var(--emerald)}
+  .form-success h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(21px,3vw,25px);color:var(--forest);margin-bottom:11px}
+  .form-success p{font-size:15.5px;color:#54675f;line-height:1.6;max-width:360px;margin:0 auto}
+
   /* Footer */
   footer{background:#04382B;color:rgba(255,255,255,.74);padding:58px 0 32px;font-size:14.5px}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -289,6 +340,7 @@
     .why-grid{grid-template-columns:1fr}
     .cta-grid{grid-template-columns:1fr}
     .cta-media{order:-1;max-width:520px}
+    .cta-form-wrap{width:100%;max-width:560px;margin:0 auto}
   }
   @media(max-width:860px){
     .nav-links a:not(.nav-cta){display:none}
@@ -313,6 +365,7 @@
     .stat-card .stat-sub{font-size:13px;margin-top:4px}
     .steps{grid-template-columns:1fr}
     .gal-grid{grid-template-columns:1fr 1fr;gap:14px}
+    .fld-row{grid-template-columns:1fr}
     .btn{width:100%}
     .hero-cta{flex-direction:column;align-items:stretch}
     .nav{height:64px;gap:10px}
@@ -651,7 +704,7 @@
       <a href="#leistung">Leistungen</a>
       <a href="#ablauf">Ablauf</a>
       <a href="#faq">FAQ</a>
-      <a class="nav-cta" href="https://calendly.com/maximilian-kple/30min" target="_blank" rel="noopener">Beratung buchen</a>
+      <a class="nav-cta" href="#kontakt">Beratung vereinbaren</a>
     </nav>
   </div>
 </header>
@@ -669,21 +722,21 @@
       <h1>75.000 offene Pflegestellen bis 2030.<br><span class="hl">Wir besetzen Ihre.</span></h1>
       <p class="lede">Happy Care Recruitment vermittelt akademisch ausgebildete, deutschsprachige Pflegekräfte aus Thailand in österreichische Krankenhäuser und Pflegeeinrichtungen — geprüft, begleitet und einsatzbereit.</p>
       <div class="hero-cta">
-        <a class="btn btn-lime" href="https://calendly.com/maximilian-kple/30min" target="_blank" rel="noopener">
-          Beratungsgespräch buchen
+        <a class="btn btn-lime" href="#kontakt">
+          Beratung vereinbaren
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a class="btn btn-ghost" href="#ablauf">So funktioniert's</a>
       </div>
       <div class="hero-trust">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Bachelor of Nursing</div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Deutschniveau B1</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Gute Deutschkenntnisse</div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Rot-Weiß-Rot-Karte</div>
       </div>
     </div>
     <div class="hero-card">
-      <div class="big"><span>&lt;</span>5<span>%</span></div>
-      <div class="big-label">Abbruchquote dank durchgängiger Begleitung</div>
+      <div class="claim">Niedrigste bis keine Dropout-Quote</div>
+      <div class="big-label">dank durchgängiger Begleitung vor Ort</div>
       <hr>
       <ul>
         <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Komplettes Recruiting &amp; Screening übernehmen wir</li>
@@ -812,11 +865,11 @@
     </div>
     <div class="reveal r-right">
       <span class="eyebrow">Sprach- &amp; Kulturvorbereitung</span>
-      <h2>Deutsch auf B1 — bevor die Reise beginnt</h2>
+      <h2>Gute Deutschkenntnisse — bevor die Reise beginnt</h2>
       <p style="font-size:17px;color:#3d524b;margin-top:16px">In unserer hauseigenen Sprachschule in Bangkok unterrichten muttersprachliche Lehrkräfte pflegespezifisches Deutsch. So beherrschen die Pflegekräfte die Fachterminologie für den Stationsalltag — nicht erst nach Ankunft, sondern davor.</p>
       <ul class="check-list">
         <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Muttersprachliche Lehrkräfte, in-house — nicht ausgelagert</li>
-        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Pflegespezifisches Curriculum, Zielniveau B1</li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Pflegespezifisches Curriculum, Zielniveau B1+</li>
         <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>10–14 Monate Vorbereitung, inkl. Kulturtraining</li>
         <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Unterkunft &amp; Lebenshaltung von uns vorfinanziert</li>
       </ul>
@@ -869,7 +922,7 @@
       <h2>Vom Hörsaal in Bangkok an das Bett in Österreich</h2>
     </div>
     <div class="gal-grid stagger">
-      <div class="gal"><img src="assets/classroom-4.jpg" alt="Deutschunterricht in der HappyCare-Sprachschule in Bangkok" loading="lazy"><div class="cap"><small>Bangkok</small>Sprachschule, Niveau B1</div></div>
+      <div class="gal"><img src="assets/classroom-4.jpg" alt="Deutschunterricht in der HappyCare-Sprachschule in Bangkok" loading="lazy"><div class="cap"><small>Bangkok</small>Sprachschule, Niveau B1+</div></div>
       <div class="gal"><img src="assets/life-ward.jpg" alt="Thailändische Pflegekraft mit Tablet auf einer österreichischen Station" loading="lazy"><div class="cap"><small>Fachkompetenz</small>Akademisch ausgebildet</div></div>
       <div class="gal"><img src="assets/life-care.jpg" alt="Pflegekraft hält die Hand einer älteren Patientin" loading="lazy"><div class="cap"><small>Haltung</small>Pflege mit Empathie</div></div>
       <div class="gal"><img src="assets/life-handshake.jpg" alt="Begrüßung im Team einer österreichischen Klinik" loading="lazy"><div class="cap"><small>Partnerschaft</small>Teil Ihres Teams</div></div>
@@ -881,7 +934,14 @@
 <section>
   <div class="wrap why-grid">
     <div class="why-visual reveal r-left">
-      <div class="quote-mark">&ldquo;</div>
+      <div class="vt" id="maxVt">
+        <video preload="none" playsinline poster="assets/max-broll-poster.jpg">
+          <source src="assets/max-broll.mp4" type="video/mp4">
+        </video>
+        <button class="vt-play" type="button" aria-label="Video mit Maximilian Wieser abspielen">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
       <blockquote>Wir übernehmen Verantwortung für den gesamten Weg — von der ersten Anfrage bis weit über die Ankunft hinaus. Das unterscheidet uns von Vermittlern, die nach der Platzierung verschwinden.</blockquote>
       <div class="author">
         <div class="av"><img src="assets/max.jpg" alt="Maximilian Wieser, Gründer von Happy Care Recruitment"></div>
@@ -893,9 +953,9 @@
       <h2 style="margin-bottom:30px">End-to-End statt nur Vermittlung</h2>
       <ul class="why-list">
         <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div><h3>Spezialisierung auf Thailand</h3><p>Während andere aus den Philippinen oder Osteuropa rekrutieren, schöpfen wir aus Thailands akademischem Pflegepool mit internationalem Klinik-Standard.</p></div></li>
-        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div><div><h3>Eigene Sprachschule in Bangkok</h3><p>Pflegespezifisches Deutsch bis Niveau B1, unterrichtet von muttersprachlichen Lehrkräften — nicht ausgelagert, sondern in-house.</p></div></li>
-        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div><h3>Vorfinanzierung der Ausbildung</h3><p>Wir tragen Training, Unterkunft und Lebenshaltung in Bangkok vor — Sie zahlen erst bei erfolgreicher Platzierung.</p></div></li>
-        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div><h3>Integrationsteam in Österreich</h3><p>Dedizierte Integrationsmanager:innen begleiten Wohnung, Alltag und Eingliederung — der Schlüssel zu unter 5 % Abbruchquote.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div><div><h3>Eigene Sprachschule in Bangkok</h3><p>Pflegespezifisches Deutsch bis Niveau B1+, unterrichtet von muttersprachlichen Lehrkräften — nicht ausgelagert, sondern in-house.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div><h3>Vorfinanzierung der Ausbildung</h3><p>Wir tragen Training, Unterkunft und Lebenshaltung der Kandidat:innen in Bangkok vor — die Konditionen besprechen wir transparent im Erstgespräch.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div><h3>Integrationsteam in Österreich</h3><p>Dedizierte Integrationsmanager:innen begleiten Wohnung, Alltag und Eingliederung — der Schlüssel zu niedrigsten bis keinen Abbruchquoten.</p></div></li>
       </ul>
     </div>
   </div>
@@ -911,7 +971,7 @@
     <div class="trust-pills stagger">
       <div class="tpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg><span><b>Nostrifikation</b> · Anerkennung der Qualifikation</span></div>
       <div class="tpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span><b>Rot-Weiß-Rot-Karte</b> · Arbeitsvisum für Mangelberufe</span></div>
-      <div class="tpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span><b>Deutschniveau B1</b> · pflegespezifisches Curriculum</span></div>
+      <div class="tpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span><b>Deutschniveau B1+</b> · pflegespezifisches Curriculum</span></div>
     </div>
   </div>
 </section>
@@ -925,33 +985,120 @@
     </div>
     <div class="faq stagger">
       <details open><summary>Wie gut ist die fachliche Ausbildung der Pflegekräfte?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Alle Kandidat:innen halten einen Bachelor of Nursing — ein vierjähriges akademisches Studium, das das Ausbildungsniveau vieler anderer Rekrutierungskorridore übertrifft. Thailand verfügt über rund 40 Universitäten und Pflegeschulen mit internationalem Standard und über 1.400 Krankenhäuser.</div></details>
-      <details><summary>Wie ist das Deutschniveau bei Ankunft?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Mindestens Niveau B1. Das Training erfolgt in unserer eigenen Sprachschule in Bangkok durch muttersprachliche Lehrkräfte mit einem pflegespezifischen Curriculum — die Pflegekräfte beherrschen also die Fachterminologie für den Stationsalltag.</div></details>
+      <details><summary>Wie ist das Deutschniveau bei Ankunft?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Mindestens Niveau B1+. Das Training erfolgt in unserer eigenen Sprachschule in Bangkok durch muttersprachliche Lehrkräfte mit einem pflegespezifischen Curriculum — die Pflegekräfte beherrschen also die Fachterminologie für den Stationsalltag.</div></details>
       <details><summary>Ist der gesamte Prozess rechtlich abgesichert?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Ja. Wir managen die Nostrifikation (formelle Anerkennung der ausländischen Qualifikation) sowie die Rot-Weiß-Rot-Karte für Mangelberufe vollständig. Sämtliche Dokumente, Übersetzungen und Behördengänge übernehmen wir end-to-end.</div></details>
-      <details><summary>Wie hoch ist das Risiko, dass eine Pflegekraft wieder abspringt?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Unsere Abbruchquote liegt unter 5 %. Wir geben Kandidat:innen vorab einen realistischen Einblick in Arbeit und Leben in Österreich, das lange Training filtert auf echtes Commitment, und unsere Integrationsmanager:innen vor Ort fangen Isolation und Kulturschock früh ab.</div></details>
-      <details><summary>Was kostet die Vermittlung und wann zahlen wir?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Wir arbeiten mit einer Vermittlungsgebühr auf Arbeitgeberseite — die Pflegekraft selbst zahlt nichts. Training, Unterkunft und Lebenshaltung in Bangkok finanzieren wir vor; die Gebühr fällt erst bei erfolgreicher Platzierung an. Die konkreten Konditionen besprechen wir im Erstgespräch.</div></details>
+      <details><summary>Wie hoch ist das Risiko, dass eine Pflegekraft wieder abspringt?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Wir gewährleisten niedrigste bis keine Dropout-Quoten. Wir geben Kandidat:innen vorab einen realistischen Einblick in Arbeit und Leben in Österreich, das lange Training filtert auf echtes Commitment, und unsere Integrationsmanager:innen vor Ort fangen Isolation und Kulturschock früh ab.</div></details>
+      <details><summary>Was kostet die Vermittlung und wann zahlen wir?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">Wir arbeiten mit einer Vermittlungsgebühr auf Arbeitgeberseite — die Pflegekraft selbst zahlt nichts. Training, Unterkunft und Lebenshaltung in Bangkok finanzieren wir vor. Die konkreten Konditionen und Zahlungsmodalitäten besprechen wir transparent im Erstgespräch.</div></details>
       <details><summary>Wie schnell ist eine Pflegekraft einsatzbereit?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="answer">In der Regel 12–14 Monate ab Ihrer formellen Anfrage. Diese Zeit umfasst Auswahl, 10–14 Monate Sprach- und Kulturtraining sowie Visum und Anreise. Es ist ein planbarer, strukturierter Vorlauf — keine kurzfristige Personalleihe.</div></details>
     </div>
   </div>
 </section>
 
 <!-- CTA -->
-<section class="cta">
+<section class="cta" id="kontakt">
   <div class="wrap cta-grid">
     <div class="reveal r-left">
       <span class="eyebrow on-dark">Nächster Schritt</span>
       <h2>Besprechen wir Ihren <span class="hl">Personalbedarf</span></h2>
-      <p>30 Minuten, unverbindlich. Wir zeigen Ihnen den Prozess, beantworten Ihre Fragen und prüfen gemeinsam, ob internationale Rekrutierung zu Ihrer Einrichtung passt.</p>
-      <a class="btn btn-lime" href="https://calendly.com/maximilian-kple/30min" target="_blank" rel="noopener">
-        Beratungsgespräch buchen
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
+      <p>Hinterlassen Sie uns Ihre Kontaktdaten und Ihr Wunsch-Zeitfenster — wir rufen Sie zurück und besprechen unverbindlich, ob internationale Rekrutierung zu Ihrer Einrichtung passt.</p>
       <div class="hero-trust">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Rückruf innerhalb von 48 Stunden</div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Unverbindlich</div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Persönlich mit dem Gründer</div>
       </div>
     </div>
-    <div class="cta-media reveal r-right">
-      <img src="assets/life-cta.jpg" alt="Thailändische Pflegekraft betreut einen älteren Patienten mit Empathie" loading="lazy" width="1600" height="1195">
+    <div class="cta-form-wrap reveal r-right">
+      <form class="lead-form" id="leadForm" novalidate>
+        <h3>Beratung vereinbaren</h3>
+        <p class="lf-sub">Wir melden uns in Ihrem gewünschten Zeitfenster telefonisch bei Ihnen — unverbindlich.</p>
+
+        <div class="lf-error" id="lfError" role="alert"></div>
+
+        <!-- Web3Forms: Zugangs-Key unter web3forms.com mit office@happycare-recruitment.at erstellen und hier eintragen -->
+        <input type="hidden" name="access_key" value="021cb774-2f80-4212-ac12-bc44b41b06ad">
+        <input type="hidden" name="subject" value="Neue Rückruf-Anfrage – Happy Care Website">
+        <input type="hidden" name="from_name" value="Happy Care Website">
+        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="fld-row">
+          <div class="field">
+            <label for="lf-name">Name <span class="req">*</span></label>
+            <input type="text" id="lf-name" name="Name" required autocomplete="name" placeholder="Ihr Name">
+          </div>
+          <div class="field">
+            <label for="lf-org">Einrichtung / Unternehmen</label>
+            <input type="text" id="lf-org" name="Einrichtung" autocomplete="organization" placeholder="Name der Einrichtung">
+          </div>
+        </div>
+
+        <div class="fld-row">
+          <div class="field">
+            <label for="lf-tel">Telefonnummer <span class="req">*</span></label>
+            <input type="tel" id="lf-tel" name="Telefon" required autocomplete="tel" placeholder="+43 …">
+          </div>
+          <div class="field">
+            <label for="lf-email">E-Mail <span class="req">*</span></label>
+            <input type="email" id="lf-email" name="E-Mail" required autocomplete="email" placeholder="name@einrichtung.at">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="lf-bedarf">Personalbedarf</label>
+          <select id="lf-bedarf" name="Personalbedarf">
+            <option value="">Bitte wählen (optional)</option>
+            <option>1–2 Pflegekräfte</option>
+            <option>3–5 Pflegekräfte</option>
+            <option>6–10 Pflegekräfte</option>
+            <option>Mehr als 10</option>
+            <option>Noch offen</option>
+          </select>
+        </div>
+
+        <div class="pill-block">
+          <span class="lbl">An welchen Tagen erreichen wir Sie? <span class="req">*</span></span>
+          <div class="pill-group" role="group" aria-label="Bevorzugte Wochentage">
+            <label class="pill"><input type="checkbox" name="Wochentage" value="Mo"><span>Mo</span></label>
+            <label class="pill"><input type="checkbox" name="Wochentage" value="Di"><span>Di</span></label>
+            <label class="pill"><input type="checkbox" name="Wochentage" value="Mi"><span>Mi</span></label>
+            <label class="pill"><input type="checkbox" name="Wochentage" value="Do"><span>Do</span></label>
+            <label class="pill"><input type="checkbox" name="Wochentage" value="Fr"><span>Fr</span></label>
+          </div>
+        </div>
+
+        <div class="pill-block">
+          <span class="lbl">Bevorzugtes Zeitfenster</span>
+          <div class="pill-group" role="group" aria-label="Bevorzugtes Zeitfenster">
+            <label class="pill"><input type="checkbox" name="Zeitfenster" value="Vormittag (8–12 Uhr)"><span>Vormittag</span></label>
+            <label class="pill"><input type="checkbox" name="Zeitfenster" value="Nachmittag (12–17 Uhr)"><span>Nachmittag</span></label>
+            <label class="pill"><input type="checkbox" name="Zeitfenster" value="Abend (17–19 Uhr)"><span>Abend</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="lf-msg">Nachricht (optional)</label>
+          <textarea id="lf-msg" name="Nachricht" placeholder="Ihre Fragen oder Anmerkungen …"></textarea>
+        </div>
+
+        <div class="consent">
+          <input type="checkbox" id="lf-consent" name="Einwilligung" value="Ja, erteilt" required>
+          <label for="lf-consent">Ich willige ein, dass Happy Care meine Angaben zur Kontaktaufnahme verarbeitet. Details in der <button type="button" class="link-btn" data-modal-open="datenschutz">Datenschutzerklärung</button>.</label>
+        </div>
+
+        <!-- hCaptcha (kostenlos, über Web3Forms verwaltet · in den Web3Forms-Einstellungen unter Spam Protection aktivieren) -->
+        <div class="h-captcha" id="hCaptcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
+
+        <button type="submit" class="btn btn-lime" id="lfSubmit">
+          <span class="lf-btn-label">Beratung vereinbaren</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="lf-fineprint">Kein Spam. Ihre Daten werden ausschließlich zur Kontaktaufnahme verwendet.</p>
+      </form>
+
+      <div class="form-success" id="leadSuccess" hidden>
+        <div class="fs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>Danke — wir haben Ihre Anfrage erhalten!</h3>
+        <p>Wir rufen Sie im gewünschten Zeitfenster zurück. Bei dringenden Fragen erreichen Sie uns unter <a href="tel:+436766455276" style="color:var(--emerald);font-weight:600">+43 676 64 55 276</a>.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -972,10 +1119,10 @@
       </div>
       <div class="foot-col">
         <h4>Kontakt</h4>
-        <address>Happycare Recruitment GmbH<br>Gösserstraße 55<br>8700 Leoben, Österreich</address>
+        <address>Happycare Recruitment GmbH<br>Kaltenbrunnerstrasse 2<br>8700 Leoben, Österreich</address>
         <a href="tel:+436766455276">+43 676 64 55 276</a>
         <a href="mailto:office@happycare-recruitment.at">office@happycare-recruitment.at</a>
-        <a href="https://calendly.com/maximilian-kple/30min" target="_blank" rel="noopener">Beratung buchen</a>
+        <a href="#kontakt">Beratung vereinbaren</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -993,7 +1140,7 @@
 <!-- Cookie banner -->
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie-Hinweis">
   <h4>Datenschutz &amp; Cookies</h4>
-  <p>Wir verwenden technisch notwendige Speichervorgänge. Mit Ihrer Einwilligung laden wir Google Fonts zur typografischen Darstellung. Details in unserer <button class="link-btn" data-modal-open="datenschutz">Datenschutzerklärung</button>.</p>
+  <p>Wir verwenden technisch notwendige Speichervorgänge. Mit Ihrer Einwilligung laden wir Google Fonts zur Darstellung sowie den Meta-Pixel (Facebook/Instagram) zur Messung unserer Werbung. Details in unserer <button class="link-btn" data-modal-open="datenschutz">Datenschutzerklärung</button>.</p>
   <div class="cookie-actions">
     <button class="btn-ck btn-ck-accept" id="ckAcceptAll" type="button">Alle akzeptieren</button>
     <button class="btn-ck btn-ck-reject" id="ckRejectAll" type="button">Nur notwendige</button>
@@ -1014,7 +1161,7 @@
       <h4>Angaben gemäß § 5 ECG &amp; § 25 MedienG</h4>
       <address>
         <strong>Happycare Recruitment GmbH</strong><br>
-        Gösserstraße 55<br>
+        Kaltenbrunnerstrasse 2<br>
         8700 Leoben, Österreich
       </address>
       <h4>Kontakt</h4>
@@ -1064,7 +1211,7 @@
       <h4>1. Verantwortlicher</h4>
       <address>
         <strong>Happycare Recruitment GmbH</strong><br>
-        Gösserstraße 55, 8700 Leoben, Österreich<br>
+        Kaltenbrunnerstrasse 2, 8700 Leoben, Österreich<br>
         Telefon: <a href="tel:+436766455276">+43 676 64 55 276</a><br>
         E-Mail: <a href="mailto:office@happycare-recruitment.at">office@happycare-recruitment.at</a>
       </address>
@@ -1081,21 +1228,26 @@
       <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der technischen Bereitstellung und Sicherheit). Speicherdauer: maximal 30 Tage.</p>
 
       <h4>3. Cookies und vergleichbare Technologien</h4>
-      <p>Diese Website verwendet ausschließlich technisch notwendigen <strong>LocalStorage</strong> zur Speicherung Ihrer Cookie-Einwilligung (Schlüssel <code>hcr_consent_v1</code>). Es werden keine Tracking-, Analyse- oder Marketing-Cookies eingesetzt.</p>
+      <p>Technisch notwendig speichern wir Ihre Cookie-Auswahl im <strong>LocalStorage</strong> Ihres Browsers (Schlüssel <code>hcr_consent_v2</code>), damit dieser Hinweis nicht bei jedem Besuch erneut erscheint. <strong>Marketing-Cookies</strong> (Meta-Pixel, siehe Punkt 5) werden ausschließlich nach Ihrer ausdrücklichen Einwilligung gesetzt und können jederzeit über die <button class="link-btn" data-modal-open="cookies">Cookie-Einstellungen</button> widerrufen werden. Reine Analyse-Cookies setzen wir nicht ein.</p>
 
       <h4>4. Google Fonts</h4>
       <p>Wir binden — sofern Sie einwilligen — Schriftarten von <strong>Google Fonts</strong> ein (Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Beim Aufruf wird Ihre IP-Adresse an Google übertragen. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Sie können die Einwilligung jederzeit über die <button class="link-btn" data-modal-open="cookies">Cookie-Einstellungen</button> widerrufen. Datenschutzinformationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
 
-      <h4>5. Terminbuchung (Calendly)</h4>
-      <p>Für die Online-Terminvereinbarung verlinken wir auf den externen Dienst <strong>Calendly</strong> (Calendly LLC, USA). Eine Datenübertragung an Calendly findet erst statt, wenn Sie aktiv auf die Schaltfläche „Beratungsgespräch buchen“ klicken und auf die Calendly-Plattform weitergeleitet werden. Dabei werden auch Daten in die USA übertragen; Calendly LLC ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertragsverhältnisses).</p>
+      <h4>5. Meta-Pixel (Facebook &amp; Instagram)</h4>
+      <p>Sofern Sie einwilligen, binden wir den <strong>Meta-Pixel</strong> ein (Anbieter: Meta Platforms Ireland Ltd., 4 Grand Canal Square, Dublin 2, Irland). Der Pixel setzt Cookies (u. a. <code>_fbp</code>) und übermittelt Nutzungs- und Ereignisdaten an Meta, damit wir die Wirksamkeit unserer Werbeanzeigen auf Facebook und Instagram messen und passende Zielgruppen bilden können. Dabei können Daten auch an die Meta Platforms, Inc. in die USA übertragen werden; Meta ist nach dem EU-U.S. Data Privacy Framework zertifiziert, ergänzend kommen Standardvertragsklauseln zur Anwendung. Rechtsgrundlage ist Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO, die Sie jederzeit mit Wirkung für die Zukunft über die <button class="link-btn" data-modal-open="cookies">Cookie-Einstellungen</button> widerrufen können. Ohne Ihre Einwilligung wird der Pixel nicht geladen und es werden keine Daten an Meta übertragen. Weitere Informationen: <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener">facebook.com/privacy/policy</a>.</p>
 
-      <h4>6. Hosting</h4>
+      <h4>6. Kontaktformular / Rückruf-Service</h4>
+      <p>Wenn Sie über unser Formular eine Beratung vereinbaren, verarbeiten wir die von Ihnen angegebenen Daten (Name, Einrichtung/Unternehmen, Telefonnummer, E-Mail-Adresse, bevorzugte Erreichbarkeit sowie eine etwaige Nachricht) ausschließlich zur Bearbeitung Ihrer Anfrage und zur telefonischen Kontaktaufnahme. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertragsverhältnisses) sowie Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO, die Sie mit dem Absenden des Formulars erteilen und jederzeit mit Wirkung für die Zukunft widerrufen können. Ihre Daten werden gelöscht, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+      <p>Für die technische Verarbeitung und Zustellung der Formularübermittlungen setzen wir den Dienst <strong>Web3Forms</strong> (USA) als Auftragsverarbeiter ein. Die Übertragung erfolgt verschlüsselt; die Formulardaten werden an unser Postfach <a href="mailto:office@happycare-recruitment.at">office@happycare-recruitment.at</a> zugestellt und nicht dauerhaft bei Web3Forms gespeichert. Dabei kann eine Datenübermittlung in die USA stattfinden; diese wird durch Standardvertragsklauseln gemäß Art. 46 DSGVO abgesichert. Ein Auftragsverarbeitungsvertrag gemäß Art. 28 DSGVO liegt vor.</p>
+      <p>Zum Schutz des Formulars vor automatisiertem Missbrauch (Spam und Bots) setzen wir <strong>hCaptcha</strong> ein (Anbieter: Intuition Machines, Inc., USA), bereitgestellt über unseren Formulardienst Web3Forms. Beim Ausfüllen bzw. Absenden wird eine technische Prüfung durchgeführt; dabei können Verbindungsdaten (u. a. IP-Adresse und Browserinformationen) an hCaptcha übermittelt werden. hCaptcha verzichtet nach Angaben des Anbieters auf ein Tracking zu Werbezwecken. Rechtsgrundlage ist unser berechtigtes Interesse an der Abwehr von Missbrauch und der Sicherheit unserer Systeme gemäß Art. 6 Abs. 1 lit. f DSGVO. Eine etwaige Übermittlung in die USA wird durch geeignete Garantien (EU-U.S. Data Privacy Framework, Standardvertragsklauseln) abgesichert. Weitere Informationen: <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener">hcaptcha.com/privacy</a>.</p>
+
+      <h4>7. Hosting</h4>
       <p>Diese Website wird gehostet bei <strong>World4You Internet Services GmbH</strong>, Hafenstraße 35, 4020 Linz, Österreich (<a href="https://www.world4you.com" target="_blank" rel="noopener">world4you.com</a>). Die Datenverarbeitung erfolgt ausschließlich innerhalb der Europäischen Union. Ein Auftragsverarbeitungsvertrag gemäß Art. 28 DSGVO liegt vor.</p>
 
-      <h4>7. Empfänger und Drittlandübermittlung</h4>
-      <p>Eine Übermittlung Ihrer Daten in Drittländer erfolgt nur, soweit dies oben (Google Fonts, Calendly) ausdrücklich beschrieben ist und auf Grundlage geeigneter Garantien (EU-U.S. Data Privacy Framework, Standardvertragsklauseln).</p>
+      <h4>8. Empfänger und Drittlandübermittlung</h4>
+      <p>Eine Übermittlung Ihrer Daten in Drittländer erfolgt nur, soweit dies oben (Google Fonts, Meta-Pixel, Web3Forms, hCaptcha) ausdrücklich beschrieben ist und auf Grundlage geeigneter Garantien (EU-U.S. Data Privacy Framework, Standardvertragsklauseln).</p>
 
-      <h4>8. Ihre Rechte</h4>
+      <h4>9. Ihre Rechte</h4>
       <p>Sie haben jederzeit das Recht auf:</p>
       <ul>
         <li>Auskunft (Art. 15 DSGVO)</li>
@@ -1108,7 +1260,7 @@
       </ul>
       <p>Beschwerderecht bei der Aufsichtsbehörde: <strong>Österreichische Datenschutzbehörde</strong>, Barichgasse 40–42, 1030 Wien, <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">dsb.gv.at</a>.</p>
 
-      <h4>9. Stand &amp; Änderung dieser Erklärung</h4>
+      <h4>10. Stand &amp; Änderung dieser Erklärung</h4>
       <p>Stand: <strong>Juni 2026</strong>. Wir behalten uns vor, diese Datenschutzerklärung an geänderte rechtliche Anforderungen anzupassen.</p>
     </div>
   </div>
@@ -1140,6 +1292,14 @@
           <button class="ck-toggle" id="tg-functional" type="button" aria-label="Google Fonts ein-/ausschalten"></button>
         </div>
         <p>Lädt die Schriftarten „Montserrat“ und „Poppins“ von Google Fonts (Google Ireland Limited). Wenn deaktiviert, werden Systemschriften des Geräts verwendet. Bei Aktivierung wird Ihre IP-Adresse an Google übertragen.</p>
+      </div>
+
+      <div class="ck-cat">
+        <div class="ck-cat-head">
+          <h5>Marketing · Meta-Pixel</h5>
+          <button class="ck-toggle" id="tg-marketing" type="button" aria-label="Meta-Pixel ein-/ausschalten"></button>
+        </div>
+        <p>Bindet den Meta-Pixel (Meta Platforms Ireland Ltd.) ein, damit wir die Wirksamkeit unserer Werbeanzeigen auf Facebook und Instagram messen können. Dabei werden Nutzungsdaten – auch in die USA – an Meta übertragen. Ohne Ihre Einwilligung wird der Pixel nicht geladen.</p>
       </div>
 
       <div class="ck-foot">
@@ -1208,7 +1368,7 @@
 
 /* ---------- GDPR consent + modals ---------- */
 (function(){
-  var CONSENT_KEY = 'hcr_consent_v1';
+  var CONSENT_KEY = 'hcr_consent_v2';
   var FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap';
   var fontsLoaded = false;
 
@@ -1221,6 +1381,24 @@
     document.head.appendChild(pc1); document.head.appendChild(pc2); document.head.appendChild(link);
   }
 
+  /* Meta-Pixel — loaded ONLY after marketing consent (DSGVO opt-in) */
+  var META_PIXEL_ID = '1028745469698948';
+  var pixelLoaded = false;
+  function loadMetaPixel(){
+    if(pixelLoaded || window.fbq) return;
+    pixelLoaded = true;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
   function readConsent(){
     try { return JSON.parse(localStorage.getItem(CONSENT_KEY)); } catch(e){ return null; }
   }
@@ -1231,6 +1409,7 @@
 
   function applyConsent(c){
     if(c && c.functional) loadGoogleFonts();
+    if(c && c.marketing) loadMetaPixel();
   }
 
   var banner = document.getElementById('cookieBanner');
@@ -1267,12 +1446,17 @@
 
   /* Toggle UI */
   var tgFn = document.getElementById('tg-functional');
+  var tgMk = document.getElementById('tg-marketing');
   function syncToggles(){
-    var c = readConsent() || {functional:false};
+    var c = readConsent() || {};
     if(tgFn) tgFn.classList.toggle('on', !!c.functional);
+    if(tgMk) tgMk.classList.toggle('on', !!c.marketing);
   }
   if(tgFn){
     tgFn.addEventListener('click', function(){ tgFn.classList.toggle('on'); });
+  }
+  if(tgMk){
+    tgMk.addEventListener('click', function(){ tgMk.classList.toggle('on'); });
   }
 
   /* Banner buttons */
@@ -1288,11 +1472,15 @@
   var btnReject = document.getElementById('ckRejectAll');
   var btnSave   = document.getElementById('ckSavePrefs');
   var btnAccept2= document.getElementById('ckAcceptAll2');
-  if(btnAccept)  btnAccept.addEventListener('click', function(){ setAndClose({necessary:true,functional:true}); });
-  if(btnReject)  btnReject.addEventListener('click', function(){ setAndClose({necessary:true,functional:false}); });
-  if(btnAccept2) btnAccept2.addEventListener('click', function(){ setAndClose({necessary:true,functional:true}, true); });
+  if(btnAccept)  btnAccept.addEventListener('click', function(){ setAndClose({necessary:true,functional:true,marketing:true}); });
+  if(btnReject)  btnReject.addEventListener('click', function(){ setAndClose({necessary:true,functional:false,marketing:false}); });
+  if(btnAccept2) btnAccept2.addEventListener('click', function(){ setAndClose({necessary:true,functional:true,marketing:true}, true); });
   if(btnSave)    btnSave.addEventListener('click',   function(){
-    setAndClose({necessary:true,functional: tgFn ? tgFn.classList.contains('on') : false}, true);
+    setAndClose({
+      necessary:true,
+      functional: tgFn ? tgFn.classList.contains('on') : false,
+      marketing:  tgMk ? tgMk.classList.contains('on') : false
+    }, true);
   });
 
   /* Init */
@@ -1302,6 +1490,120 @@
   } else {
     setTimeout(showBanner, 600);
   }
+})();
+
+/* ---------- Callback lead form ---------- */
+(function(){
+  var form = document.getElementById('leadForm');
+  if(!form) return;
+  var errBox = document.getElementById('lfError');
+  var successBox = document.getElementById('leadSuccess');
+  var submitBtn = document.getElementById('lfSubmit');
+  var btnLabel = submitBtn ? submitBtn.querySelector('.lf-btn-label') : null;
+  var ENDPOINT = 'https://api.web3forms.com/submit';
+
+  /* Lazy-load hCaptcha on first form interaction (privacy-first:
+     hCaptcha is not contacted for visitors who never touch the form) */
+  var captchaRequested = false;
+  function loadCaptcha(){
+    if(captchaRequested) return;
+    captchaRequested = true;
+    var s = document.createElement('script');
+    s.src = 'https://js.hcaptcha.com/1/api.js?hl=de';
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+  form.addEventListener('focusin', loadCaptcha, {once:true});
+
+  function showError(msg){
+    errBox.innerHTML = msg;
+    errBox.style.display = 'block';
+    errBox.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function clearError(){ errBox.style.display = 'none'; errBox.innerHTML = ''; }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearError();
+
+    // Required fields (Name, Telefon, E-Mail, Einwilligung) + e-mail format
+    if(!form.checkValidity()){
+      var firstInvalid = form.querySelector(':invalid');
+      if(firstInvalid){ firstInvalid.focus(); }
+      showError('Bitte füllen Sie die Pflichtfelder aus (Name, Telefon, E-Mail) und bestätigen Sie die Einwilligung.');
+      return;
+    }
+
+    // Availability: at least one weekday or time window
+    var days  = form.querySelectorAll('input[name="Wochentage"]:checked');
+    var times = form.querySelectorAll('input[name="Zeitfenster"]:checked');
+    if(days.length === 0 && times.length === 0){
+      showError('Bitte geben Sie an, wann wir Sie erreichen können — Tag und/oder Zeitfenster.');
+      var firstDay = form.querySelector('input[name="Wochentage"]');
+      if(firstDay){ firstDay.focus(); }
+      return;
+    }
+
+    // Honeypot — silently drop bots
+    var hp = form.querySelector('input[name="botcheck"]');
+    if(hp && hp.checked){ return; }
+
+    // hCaptcha — require a completed challenge before sending
+    loadCaptcha();
+    var cf = form.querySelector('[name="h-captcha-response"]');
+    if(!cf || !cf.value){
+      showError('Bitte bestätigen Sie kurz die Sicherheitsabfrage „Ich bin ein Mensch“ und senden Sie dann erneut. Falls sie nicht erscheint, laden Sie die Seite neu oder rufen Sie uns an: <a href="tel:+436766455276">+43 676 64 55 276</a>.');
+      return;
+    }
+
+    // Build payload, collapsing multi-value checkboxes into readable strings
+    var payload = {};
+    new FormData(form).forEach(function(value, key){
+      if(key === 'botcheck') return;
+      payload[key] = (payload[key] !== undefined) ? payload[key] + ', ' + value : value;
+    });
+
+    submitBtn.disabled = true;
+    var prev = btnLabel ? btnLabel.textContent : '';
+    if(btnLabel){ btnLabel.textContent = 'Wird gesendet …'; }
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json', 'Accept':'application/json'},
+      body: JSON.stringify(payload)
+    })
+    .then(function(res){ return res.json().then(function(data){ return {ok: res.ok, data: data}; }); })
+    .then(function(r){
+      if(r.ok && r.data && r.data.success){
+        form.hidden = true;
+        successBox.hidden = false;
+        successBox.scrollIntoView({behavior:'smooth', block:'center'});
+      } else {
+        throw new Error((r.data && r.data.message) || 'submit_failed');
+      }
+    })
+    .catch(function(){
+      submitBtn.disabled = false;
+      if(btnLabel){ btnLabel.textContent = prev || 'Beratung vereinbaren'; }
+      if(window.hcaptcha){ try { window.hcaptcha.reset(); } catch(e){} }
+      showError('Das Absenden hat leider nicht geklappt. Bitte versuchen Sie es erneut oder kontaktieren Sie uns direkt: <a href="tel:+436766455276">+43 676 64 55 276</a> · <a href="mailto:office@happycare-recruitment.at">office@happycare-recruitment.at</a>.');
+    });
+  });
+})();
+
+/* ---------- Max testimonial video ---------- */
+(function(){
+  var vt = document.getElementById('maxVt');
+  if(!vt) return;
+  var video = vt.querySelector('video');
+  var btn = vt.querySelector('.vt-play');
+  if(!video || !btn) return;
+  btn.addEventListener('click', function(){
+    video.controls = true;
+    vt.classList.add('playing');
+    var p = video.play();
+    if(p && p.catch){ p.catch(function(){}); }
+  });
 })();
 </script>
 
