@@ -292,3 +292,6 @@ video::cue { background: rgba(3,32,25,0.82); color: #fff; font-family: 'Anuphan'
 video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
 video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 .video video { cursor: pointer; }
+
+/* phones: the square cut of each video (portal.js swaps the file and adds .sq) */
+.video.sq, .video.wide.sq { aspect-ratio: 1 / 1; }

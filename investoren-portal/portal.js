@@ -7,6 +7,20 @@
   var seen = {};
   try { seen = JSON.parse(localStorage.getItem(KEY_SEEN) || '{}') || {}; } catch (e) { seen = {}; }
 
+  // ---------- phones get the square (1:1) cut of every video ----------
+  // Same film, same timing, same subtitle files; only the picture is re-framed and re-laid-out for a narrow screen.
+  // "x.mp4" -> "x-sq.mp4", poster "x.jpg" -> "x-sq.jpg". Without script the wide version plays.
+  if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches) {
+    Array.prototype.forEach.call(document.querySelectorAll('.video'), function (box) {
+      var v = box.querySelector('video'), src = v && v.querySelector('source');
+      if (!src || /-sq\.mp4$/.test(src.getAttribute('src'))) return;
+      src.setAttribute('src', src.getAttribute('src').replace(/\.mp4$/, '-sq.mp4'));
+      if (v.getAttribute('poster')) v.setAttribute('poster', v.getAttribute('poster').replace(/\.jpg$/, '-sq.jpg'));
+      box.classList.add('sq');
+      v.load();
+    });
+  }
+
   // ---------- language ----------
   function setLang(lang) {
     root.setAttribute('data-lang', lang);
