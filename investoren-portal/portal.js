@@ -22,6 +22,7 @@
       });
     });
     try { localStorage.setItem(KEY_LANG, lang); } catch (e) {}
+    document.dispatchEvent(new Event('portal:lang'));
   }
   Array.prototype.forEach.call(document.querySelectorAll('.langs button'), function (b) {
     b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
@@ -47,7 +48,9 @@
     try { localStorage.setItem(KEY_SEEN, JSON.stringify(seen)); } catch (e) {}
     progress();
     document.body.classList.remove('menu');
-    if (scroll) window.scrollTo(0, 0);
+    // jump, do not glide: the new chapter fades in from the top
+    if (scroll) { try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); } }
+    document.dispatchEvent(new Event('portal:chapter'));
   }
   window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
 
