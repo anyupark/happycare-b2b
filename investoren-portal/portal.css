@@ -287,3 +287,8 @@ figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
 
 /* subtitles from the player: brand colours instead of the browser default */
 video::cue { background: rgba(3,32,25,0.82); color: #fff; font-family: 'Anuphan', 'Nunito Sans', Arial, sans-serif; }
+
+/* only one play button: hide the browser's own overlay button (Android Chrome, iOS Safari) */
+video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+.video video { cursor: pointer; }

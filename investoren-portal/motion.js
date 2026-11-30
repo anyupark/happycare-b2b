@@ -6,14 +6,19 @@
   function all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
 
   // ---------- big play button on each video ----------
+  // The browser's own controls stay hidden until the video has been started: on Android, Chrome otherwise
+  // lays its own grey play button over the picture, next to ours.
   all('.video').forEach(function (box) {
     var v = box.querySelector('video'); if (!v) return;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'play';
     b.setAttribute('aria-label', 'Video abspielen / เล่นวิดีโอ');
-    b.addEventListener('click', function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
-    v.addEventListener('play', function () { box.classList.add('playing'); });
-    v.addEventListener('ended', function () { box.classList.remove('playing'); });
+    function start() { v.controls = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    v.controls = false;
+    b.addEventListener('click', start);
+    v.addEventListener('click', function () { if (!v.controls) start(); });
+    v.addEventListener('play', function () { v.controls = true; box.classList.add('playing'); });
+    v.addEventListener('ended', function () { v.controls = false; box.classList.remove('playing'); });
     box.appendChild(b);
   });
 
