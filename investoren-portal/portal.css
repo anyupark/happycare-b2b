@@ -295,3 +295,23 @@ video::-webkit-media-controls-start-playback-button { display: none !important; 
 
 /* phones: the square cut of each video (portal.js swaps the file and adds .sq) */
 .video.sq, .video.wide.sq { aspect-ratio: 1 / 1; }
+
+/* ---------- contact form ---------- */
+.talk { background: var(--paper); border-radius: 22px; padding: 26px 28px; display: flex; flex-direction: column; gap: 14px; margin-top: 18px; scroll-margin-top: 90px; }
+.talk[hidden], .talk-ok[hidden], .talk .ferr[hidden] { display: none; }
+.talk h3 { font-family: var(--display); font-weight: 800; font-size: 22px; margin: 0; }
+.talk .small { margin: 0; }
+.talk .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.talk .fld { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px; min-width: 0; }
+.talk input[type="text"], .talk input[type="email"], .talk textarea { box-sizing: border-box; width: 100%; font-family: var(--text); font-weight: 400; font-size: 16px; line-height: 1.4; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); }
+.talk textarea { resize: vertical; }
+.talk input:focus, .talk textarea:focus { outline: none; border-color: var(--teal); }
+.talk .ok { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.talk .ok input { flex-shrink: 0; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--forest); }
+.talk .hp { position: absolute; left: -9999px; opacity: 0; }
+.talk .btn { align-self: flex-start; cursor: pointer; }
+.talk .btn[disabled] { opacity: .55; cursor: default; }
+.talk .ferr { margin: 0; color: var(--warn); background: var(--warn-bg); border-radius: 12px; padding: 12px 14px; font-weight: 700; font-size: 15px; }
+.talk a { color: var(--forest); font-weight: 700; }
+.talk-ok { background: var(--lime); color: var(--on-lime); border-radius: 22px; padding: 26px 28px; margin-top: 18px; font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.35; }
+@media (max-width: 700px) { .talk { padding: 22px 20px; } .talk .frow { grid-template-columns: 1fr; } }
