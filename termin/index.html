@@ -402,7 +402,7 @@
           <ul class="done-list">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b id="doneLbl"></b></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg><span>Microsoft Teams, 30 Minuten</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg><span>Die Einladung mit dem Teams-Link geht an <b id="doneMail"></b></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg><span>Die Einladung<span id="doneWithLink"> mit dem Teams-Link</span> geht an <b id="doneMail"></b><span id="doneLater" hidden>. Den Teams-Link schicken wir Ihnen rechtzeitig vor dem Gespräch.</span></span></li>
           </ul>
           <p>Falls die Einladung nicht gleich da ist, schauen Sie bitte auch im Spam-Ordner nach. Wir freuen uns auf das Gespräch.</p>
         </div>
@@ -719,6 +719,8 @@ var API = 'https://happycare-termin.anyupark.workers.dev';
       if(res.j && res.j.ok){
         document.getElementById('doneLbl').textContent = res.j.label || longLabel(sel.d, sel.t);
         document.getElementById('doneMail').textContent = res.j.email || v('f-email');
+        var noLink = res.j.teams === false;
+        document.getElementById('doneWithLink').hidden = noLink; document.getElementById('doneLater').hidden = !noLink;
         setState('done'); scrollTo(panel); return;
       }
       var code = res.j && res.j.error;
